@@ -1,0 +1,14 @@
+{
+  "id": "violet",
+  "name": "Astraeus Violet",
+  "accent": "#a78bfa",
+  "accent2": "#facc15",
+  "bg": "#0c0a14",
+  "surface": "rgba(19, 15, 31, 0.74)",
+  "surfaceSolid": "#130f1f",
+  "border": "rgba(196, 181, 253, 0.11)",
+  "text": "#f5f3ff",
+  "muted": "#9f95b8",
+  "dim": 0.58,
+  "blur": 11
+}

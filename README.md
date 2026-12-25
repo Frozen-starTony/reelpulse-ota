@@ -1,2 +1,3 @@
-# reelpulse-ota
-ReelPulse binary OTA distribution (compiled releases only)
+﻿# ReelPulse OTA
+
+Binary-only CDN distribution endpoint for ReelPulse. Source code is private.

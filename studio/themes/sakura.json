@@ -1,0 +1,14 @@
+{
+  "id": "sakura",
+  "name": "Sakura",
+  "accent": "#ff8cb8",
+  "accent2": "#ffd1dc",
+  "bg": "#150e12",
+  "surface": "rgba(28, 19, 25, 0.74)",
+  "surfaceSolid": "#1c1319",
+  "border": "rgba(255, 214, 230, 0.11)",
+  "text": "#fdf4f8",
+  "muted": "#bda4b0",
+  "dim": 0.52,
+  "blur": 12
+}

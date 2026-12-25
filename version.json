@@ -1,0 +1,9 @@
+{
+  "version": "6.4.5",
+  "min_shell_version": "6.4.0",
+  "notes": "Оптимизация под разные ПК и ноуты (DPI v2, GetClientRect, Eco/60 FPS, OCR), закрытый CDN-OTA",
+  "exe_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe",
+  "patch_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/patch.json",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.0/ReelPulse.exe",
+  "engine_version": "6.0.0"
+}

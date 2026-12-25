@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ReelPulse</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Instant Splash Screen (renders at 0ms — zero black flash on launch!) -->
+  <div id="splashScreen" class="splash" aria-hidden="false">
+    <div class="splash-inner">
+      <div class="moon-stage" aria-hidden="true">
+        <svg class="moon-orbit" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="90" r="76" stroke="rgba(255,255,255,0.09)" stroke-width="1" stroke-dasharray="4 6" />
+          <circle class="orbit-arc" cx="90" cy="90" r="76" stroke="rgba(255,255,255,0.75)" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="90 388" />
+          <circle cx="90" cy="14" r="2.2" fill="#ffffff" />
+        </svg>
+        <svg class="moon-orbit-slow" viewBox="0 0 180 180" fill="none">
+          <circle cx="90" cy="90" r="60" stroke="rgba(255,255,255,0.07)" stroke-width="1" />
+          <circle cx="150" cy="90" r="1.4" fill="rgba(255,255,255,0.45)" />
+        </svg>
+        <div class="moon-disc">
+          <svg viewBox="0 0 100 100" fill="none">
+            <defs>
+              <radialGradient id="moonGrad" cx="38%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#f4f4f6" />
+                <stop offset="55%" stop-color="#d4d4d8" />
+                <stop offset="100%" stop-color="#71717a" />
+              </radialGradient>
+              <mask id="crescentMask">
+                <rect width="100" height="100" fill="white" />
+                <circle cx="64" cy="40" r="34" fill="black" />
+              </mask>
+            </defs>
+            <circle cx="50" cy="50" r="38" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+            <circle cx="50" cy="50" r="35" fill="url(#moonGrad)" mask="url(#crescentMask)" />
+            <path class="splash-pulse" d="M 10 52 L 34 52 L 40 43 L 46 61 L 52 38 L 58 63 L 64 52 L 90 52" stroke="#ffffff" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.92" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="splash-brand">ReelPulse</div>
+      <div class="splash-by">by frozen</div>
+
+      <div class="splash-progress">
+        <div class="splash-progress-fill" id="splashFill"></div>
+      </div>
+      <div class="splash-status" id="splashStatus">Инициализация студии…</div>
+
+      <div class="splash-fact">
+        <span class="fact-tag">ФАКТ</span>
+        <p id="splashFactText">Создатель этого макроса — frozen.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="wallpaperLayer"></div>
+  <div id="wallpaperDim"></div>
+  <canvas id="bgCanvas"></canvas>
+
+  <div class="shell" id="appShell">
+    <!-- Minimal Monochrome Titlebar -->
+    <header class="titlebar pywebview-drag-region">
+      <div class="tb-left">
+        <button class="brand" onclick="testStrumOnly()" title="ReelPulse by frozen">
+          <img class="brand-logo" src="logo.png" alt="" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" />
+          <span class="brand-mark" style="display:none" aria-hidden="true"></span>
+          <span>REELPULSE</span>
+        </button>
+        <span class="ver-tag" id="verTag">v6.4.5</span>
+        <span class="status-pill" id="livePill">
+          <span class="dot"></span>
+          <span id="liveText">ЗАПУСК</span>
+        </span>
+      </div>
+      <div class="win-btns">
+        <button class="win-btn win-pill-btn" id="doctorBtn" title="Диагностика в 1 клик" onclick="openDoctor()">
+          <span class="doc-dot" id="doctorDot"></span>
+          <span class="doc-lbl">Доктор</span>
+        </button>
+        <button class="win-btn" id="pinBtn" title="Поверх всех окон" aria-label="Поверх всех окон" onclick="toggleAlwaysOnTop()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+        </button>
+        <button class="win-btn" id="miniBtn" title="Компактный мини-режим" aria-label="Компактный мини-режим" onclick="toggleMiniMode()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="11" y="11" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="win-btn hide-mini" title="Классическое окно движка" aria-label="Классическое окно движка" onclick="cmdEngine('show_legacy')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+        </button>
+        <button class="win-btn" title="Свернуть" aria-label="Свернуть" onclick="winAction('minimize')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="win-btn close" title="Закрыть (или свернуть в трей)" aria-label="Закрыть" onclick="winAction('close')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="sidebar" id="sidebarNav" aria-label="Разделы">
+        <div class="nav-indicator" id="navIndicator" aria-hidden="true"></div>
+        <button class="nav-item active" data-tab="home" onclick="switchTab('home')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span>Главная</span>
+        </button>
+        <button class="nav-item" data-tab="catches" onclick="switchTab('catches')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span>Улов</span>
+        </button>
+        <button class="nav-item" data-tab="profiles" onclick="switchTab('profiles')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="13" y2="17"/></svg>
+          <span>Профили</span>
+        </button>
+        <button class="nav-item" data-tab="tuning" onclick="switchTab('tuning')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+          <span>Тюнинг</span>
+        </button>
+        <button class="nav-item" data-tab="custom" onclick="switchTab('custom')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Кастом</span>
+        </button>
+
+        <div class="rail-spacer"></div>
+
+        <button class="nav-item nav-utility" onclick="openWizard()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Мастер</span>
+        </button>
+        <button class="nav-item nav-utility" onclick="openCustomFolder()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+          <span>Папка скинов</span>
+        </button>
+
+        <div class="nav-status" id="navStatus">
+          <div class="ns-row">
+            <span class="ns-dot" id="rbxDot"></span>
+            <span class="ns-k">Roblox</span>
+            <span class="ns-v" id="robloxStat">—</span>
+          </div>
+          <div class="ns-row">
+            <span class="ns-dot" id="licDot"></span>
+            <span class="ns-k">Ключ</span>
+            <span class="ns-v" id="licStat">—</span>
+          </div>
+          <div class="ns-row ns-prof">
+            <span class="ns-k">Профиль</span>
+            <span class="ns-v ellipsis" id="sideProf">—</span>
+          </div>
+          <button class="ns-hwid" id="hwidBtn" title="Нажмите, чтобы скопировать HWID" onclick="copyHwid()">
+            <span id="hwidShort">HWID · —</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+        </div>
+      </nav>
+
+      <main class="stage">
+        <!-- HOME -->
+        <section class="view active" id="view-home">
+          <div class="home-layout">
+            <div class="hero-top">
+              <div class="hero-meta">
+                <span class="meta-chip" id="armedBadge">Клавиша F1</span>
+                <span class="meta-sep"></span>
+                <span class="meta-text" id="rodModeHint">Профиль готов</span>
+              </div>
+              <h1 class="hero-title">ReelPulse</h1>
+              <p class="hero-sub">Создано frozen. Выбери профиль удочки и жми Старт — движок сам переключится в Roblox.</p>
+
+              <div class="hero-cta-row">
+                <button class="btn-hero" id="playBtn" onclick="handleStartStop()">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" id="playIcon"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span id="playLabel">СТАРТ</span>
+                </button>
+                <button class="btn-ghost" onclick="cmdEngine('arm')" title="Переключить фокус и привязать окно Roblox">В Roblox</button>
+                <button class="btn-ghost btn-icon-txt hide-mini" onclick="cmdEngine('reload')" title="Перезагрузить движок (F3)">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span>Релоад</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-bottom">
+              <div class="wave-bar" id="waveBar" aria-hidden="true">
+                <span class="wave-line"></span>
+                <span class="wave-state" id="waveState">ОЖИДАНИЕ</span>
+                <div class="wave-bars">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+              </div>
+
+              <div class="home-goal" id="homeGoalBox" style="display:none">
+                <div class="hg-row">
+                  <span id="homeGoalLabel">Цель: 0 / 50</span>
+                  <span class="mono" id="homeGoalPct">0%</span>
+                </div>
+                <div class="hg-track"><div class="hg-fill" id="homeGoalFill"></div></div>
+              </div>
+
+              <div class="stats-strip">
+                <div class="stat-cell">
+                  <div class="stat-k" id="catchLabel">Улов</div>
+                  <div class="stat-v" id="comboNum">0</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-k">Рыб / час</div>
+                  <div class="stat-v" id="rateVal">0.0</div>
+                </div>
+                <div class="stat-cell">
+                  <div class="stat-k">Время</div>
+                  <div class="stat-v stat-time" id="timerVal">00:00:00</div>
+                </div>
+              </div>
+
+              <div class="profile-bar">
+                <div class="pb-head">
+                  <span class="stat-k">Активный профиль</span>
+                  <button class="btn btn-xs hide-mini" onclick="testCatchFX()">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                    Тест звука
+                  </button>
+                </div>
+                <div class="select-wrap">
+                  <select class="ctrl" id="quickProfile" onchange="changeActiveProfile(this.value)"></select>
+                </div>
+                <div class="sp-row hide-mini">
+                  <label class="sp-toggle">
+                    <input type="checkbox" class="hidden-check" id="spEnabled" onchange="saveSmartPause()" />
+                    <span class="switch"></span>
+                    <span class="sp-lbl" id="spStatusLbl">Умная пауза</span>
+                  </label>
+                  <div class="select-wrap sp-sec-wrap">
+                    <select class="ctrl sp-sec" id="spIdleSec" onchange="saveSmartPause()">
+                      <option value="5">5 сек</option>
+                      <option value="10">10 сек</option>
+                      <option value="15" selected>15 сек</option>
+                      <option value="30">30 сек</option>
+                      <option value="60">60 сек</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hotkey-line hide-mini">
+                <div class="hk-group">
+                  <span><kbd class="kbd" id="hkStartHint">F1</kbd> старт</span>
+                  <span><kbd class="kbd" id="hkReload">F3</kbd> релоад</span>
+                  <span><kbd class="kbd" id="hkExit">F12</kbd> выход</span>
+                </div>
+                <button class="link-btn" onclick="openDoctor()">Проверить систему</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CATCHES -->
+        <section class="view" id="view-catches">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Улов и аналитика</h1>
+              <p class="page-sub">Локальный WinRT OCR по чату Roblox · графики, цели и история сессий</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn btn-primary" onclick="openChatZoneSelector()">Зона чата</button>
+              <button class="btn" onclick="testChatScan()">Тест</button>
+              <button class="btn btn-danger" onclick="resetTrackerStats()">Сбросить</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-group="catches">
+            <button class="subtab active" data-sub="overview" onclick="switchSubTab('catches','overview')">Обзор</button>
+            <button class="subtab" data-sub="analytics" onclick="switchSubTab('catches','analytics')">Аналитика</button>
+            <button class="subtab" data-sub="goals" onclick="switchSubTab('catches','goals')">Цели и история</button>
+          </div>
+
+          <!-- catches: overview -->
+          <div class="subpane active" data-group="catches" data-sub="overview">
+            <div class="catches-top">
+              <div class="card stack">
+                <div class="card-title">Привязка к нику Roblox</div>
+                <div class="row-gap">
+                  <input class="ctrl flex-1" id="trNick" placeholder="Введи свой ник или Display Name (напр. Frozen)" onkeydown="if(event.key==='Enter') saveTrackerNick()" />
+                  <button class="btn btn-primary" onclick="saveTrackerNick()">Сохранить</button>
+                </div>
+                <div class="grid-2">
+                  <label class="toggle-row">
+                    <span>Считать по чату</span>
+                    <input type="checkbox" class="hidden-check" id="trEnabled" onchange="saveTrackerToggle()" />
+                    <span class="switch"></span>
+                  </label>
+                  <label class="toggle-row">
+                    <span>Учитывать «You caught»</span>
+                    <input type="checkbox" class="hidden-check" id="trIncludeYou" onchange="saveTrackerToggle()" />
+                    <span class="switch"></span>
+                  </label>
+                </div>
+                <div class="tr-meta-line">
+                  <span id="trStatusText">Статус: ожидание…</span>
+                  <span class="mono" id="trScanMs">—</span>
+                </div>
+              </div>
+
+              <div class="card tr-summary">
+                <div class="tr-sum-cell">
+                  <span class="stat-k">Улов · чат</span>
+                  <span class="tr-big" id="trTotal">0</span>
+                </div>
+                <div class="tr-sum-cell">
+                  <span class="stat-k">Рыб / час</span>
+                  <span class="tr-big" id="trRate">0.0</span>
+                </div>
+                <div class="tr-sum-cell">
+                  <span class="stat-k">Последняя</span>
+                  <span class="tr-last" id="trLastBadge"><span class="rar-dot" style="background:#52525b"></span><span>—</span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2 catches-bottom">
+              <div class="card stack">
+                <div class="card-title">Редкости за сессию</div>
+                <div class="rarity-grid" id="rarityGrid"></div>
+                <details class="crop-details">
+                  <summary>Координаты зоны вручную</summary>
+                  <div class="grid-2" style="margin-top:8px">
+                    <div class="field"><label>X <span class="val" id="vCx">0%</span></label><input type="range" min="0" max="60" step="1" id="trCropX" oninput="onCropSlider()" /></div>
+                    <div class="field"><label>Y <span class="val" id="vCy">5%</span></label><input type="range" min="0" max="60" step="1" id="trCropY" oninput="onCropSlider()" /></div>
+                    <div class="field"><label>Ширина <span class="val" id="vCw">34%</span></label><input type="range" min="15" max="65" step="1" id="trCropW" oninput="onCropSlider()" /></div>
+                    <div class="field"><label>Высота <span class="val" id="vCh">34%</span></label><input type="range" min="15" max="65" step="1" id="trCropH" oninput="onCropSlider()" /></div>
+                  </div>
+                </details>
+              </div>
+
+              <div class="card stack">
+                <div class="row-between">
+                  <div class="card-title" style="margin:0">Лента уловов</div>
+                  <span class="muted-txt" style="font-size:10.5px" id="trFeedCount">0 записей</span>
+                </div>
+                <div class="row-gap">
+                  <input class="ctrl flex-1" id="feedSearch" placeholder="Поиск по рыбе…" oninput="renderFilteredFeed()" />
+                  <div class="select-wrap" style="width:130px">
+                    <select class="ctrl" id="feedRarityFilter" onchange="renderFilteredFeed()">
+                      <option value="">Все редкости</option>
+                      <option value="Common">Common</option>
+                      <option value="Uncommon">Uncommon</option>
+                      <option value="Unusual">Unusual</option>
+                      <option value="Rare">Rare</option>
+                      <option value="Legendary">Legendary</option>
+                      <option value="Mythical">Mythical</option>
+                      <option value="Exotic">Exotic</option>
+                      <option value="Secret">Secret</option>
+                      <option value="Limited">Limited</option>
+                      <option value="Apex">Apex</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="catch-feed" id="catchFeed">
+                  <div class="feed-empty">Пока пусто. Введи свой ник и начни ловить.</div>
+                </div>
+                <div class="ocr-box" id="ocrTestBox" style="display:none">
+                  <div class="row-between" style="margin-bottom:5px">
+                    <span class="card-title" style="margin:0">Результат теста чата</span>
+                    <button class="link-btn" onclick="document.getElementById('ocrTestBox').style.display='none'">Скрыть</button>
+                  </div>
+                  <img id="ocrPreviewImg" class="ocr-preview" alt="Область чата" />
+                  <div class="ocr-lines mono" id="ocrLines"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- catches: analytics -->
+          <div class="subpane" data-group="catches" data-sub="analytics">
+            <div class="card stack" style="margin-bottom:12px">
+              <div class="row-between">
+                <div class="card-title" style="margin:0">Активность за последние 30 минут</div>
+                <span class="muted-txt mono" id="chartPeakLbl">Пик: 0 рыб/мин</span>
+              </div>
+              <div class="chart-wrap" id="catchChartWrap"></div>
+            </div>
+            <div class="card stack">
+              <div class="card-title">Топ пойманных рыб</div>
+              <div class="top-fish-list" id="topFishList">
+                <div class="feed-empty">Как только поймаешь пару рыб — здесь появится топ.</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- catches: goals & sessions -->
+          <div class="subpane" data-group="catches" data-sub="goals">
+            <div class="grid-2">
+              <div class="card stack">
+                <div class="card-title">Цели сессии</div>
+                <p class="hint-line">0 или пусто = отключено. Прогресс отображается на Главной и прямо в HUD поверх Roblox.</p>
+                <div class="field"><label for="goalCatches">Поймать рыб (шт.)</label><input class="ctrl mono" type="number" min="0" max="99999" id="goalCatches" placeholder="50" /></div>
+                <div class="field"><label for="goalMinutes">Фармить (минут)</label><input class="ctrl mono" type="number" min="0" max="1440" id="goalMinutes" placeholder="60" /></div>
+                <div class="field">
+                  <label for="goalRarity">Поймать редкость</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="goalRarity">
+                      <option value="">Не задана</option>
+                      <option value="Legendary">Legendary</option>
+                      <option value="Mythical">Mythical</option>
+                      <option value="Exotic">Exotic</option>
+                      <option value="Secret">Secret</option>
+                      <option value="Limited">Limited</option>
+                      <option value="Apex">Apex</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn btn-primary" onclick="saveGoals()">Сохранить цели</button>
+              </div>
+              <div class="card stack">
+                <div class="card-title">История сессий</div>
+                <div class="sessions-list" id="sessionsList">
+                  <div class="feed-empty">История сохраняется автоматически при нажатии «Сбросить».</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROFILES -->
+        <section class="view" id="view-profiles">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Профили и клавиши</h1>
+              <p class="page-sub">Авто-бэкап при каждом сохранении · импорт/экспорт .ini</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn" onclick="openBackupsModal()">Бэкапы</button>
+              <button class="btn" onclick="importProfileIni()">Импорт</button>
+              <button class="btn" onclick="exportProfileIni()">Экспорт</button>
+              <button class="btn" onclick="createNewProfile()">+ Новый</button>
+              <button class="btn btn-primary" onclick="saveProfileAndSettings()">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card stack">
+              <div class="card-title">Удочка и режим</div>
+              <div class="field">
+                <label for="profSelect">Профиль</label>
+                <div class="row-gap">
+                  <div class="select-wrap flex-1">
+                    <select class="ctrl" id="profSelect" onchange="changeActiveProfile(this.value)"></select>
+                  </div>
+                  <button class="btn btn-danger btn-sq" onclick="deleteCurrentProfile()" title="Удалить профиль" aria-label="Удалить профиль">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pSpecialRod">Специальная удочка</label>
+                <div class="select-wrap">
+                  <select class="ctrl" id="pSpecialRod" onchange="updateRodExplain()">
+                    <option>None</option>
+                    <option>Fate's Blade</option>
+                    <option>Nico's Yarncaster</option>
+                    <option>Astral Serenade</option>
+                    <option>Rainbow Cluster</option>
+                    <option>Polaris Serenade</option>
+                    <option>Pinions Aria</option>
+                    <option>Requiem</option>
+                    <option>Darkheart</option>
+                    <option>Noiseform</option>
+                    <option>Tranquility</option>
+                    <option>Verdant Oath</option>
+                    <option>Ruinous Oath</option>
+                    <option>Luminescent Oath</option>
+                    <option>Lullaby</option>
+                    <option>Tryhard</option>
+                    <option>Carbon</option>
+                  </select>
+                </div>
+                <p class="hint-line" id="rodExplain">Обычный универсальный режим — подходит для большинства удочек.</p>
+              </div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="pShakeMode">Режим шейка</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="pShakeMode">
+                      <option value="Navigation">Navigation</option>
+                      <option value="Click">Click</option>
+                      <option value="None">None</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pControlMode">Мини-игра</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="pControlMode">
+                      <option value="Precision">Precision</option>
+                      <option value="Lines">Lines</option>
+                      <option value="Manual">Manual</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack">
+              <div class="card-title">Клавиши и безопасность</div>
+              <p class="hint-line">Нажми на поле клавиши и просто нажми нужную кнопку на клавиатуре.</p>
+              <div class="grid-3">
+                <div class="field"><label for="sStartStop">Старт/Стоп</label><input class="ctrl mono hk-input" id="sStartStop" readonly onclick="captureHotkey(this)" /></div>
+                <div class="field"><label for="sReload">Релоад</label><input class="ctrl mono hk-input" id="sReload" readonly onclick="captureHotkey(this)" /></div>
+                <div class="field"><label for="sExit">Выход</label><input class="ctrl mono hk-input" id="sExit" readonly onclick="captureHotkey(this)" /></div>
+              </div>
+              <div class="field">
+                <label for="pStealth">Скрытность</label>
+                <div class="select-wrap">
+                  <select class="ctrl" id="pStealth">
+                    <option>Solo / Turbo</option>
+                    <option>Moderator-Safe</option>
+                    <option>Paranoid</option>
+                  </select>
+                </div>
+              </div>
+              <label class="toggle-row">
+                <span>Anti-Ban Humanizer</span>
+                <input type="checkbox" class="hidden-check" id="pHumanizer" />
+                <span class="switch"></span>
+              </label>
+              <label class="toggle-row">
+                <span>Anti-AFK</span>
+                <input type="checkbox" class="hidden-check" id="pAntiAFK" />
+                <span class="switch"></span>
+              </label>
+              <p class="hint-line">Сохранение также доступно по <kbd class="kbd">Ctrl</kbd>+<kbd class="kbd">S</kbd></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TUNING -->
+        <section class="view" id="view-tuning">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Тюнинг</h1>
+              <p class="page-sub">Выбери готовый пресет или подкрути вручную с экранной пипеткой</p>
+            </div>
+            <div class="head-actions">
+              <div class="seg seg-sm" id="tuneModeSeg">
+                <button class="active" data-tm="simple" onclick="setTuneMode('simple')">Простой</button>
+                <button data-tm="pro" onclick="setTuneMode('pro')">Профи</button>
+              </div>
+              <button class="btn" onclick="resetTuningDefaults()">Сброс</button>
+              <button class="btn btn-primary" onclick="saveProfileAndSettings()">Сохранить</button>
+            </div>
+          </div>
+
+          <div class="preset-grid" id="tunePresets">
+            <button class="preset-card" onclick="applyTunePreset('smooth')">
+              <span class="pc-title">Мягко и надёжно</span>
+              <span class="pc-desc">Плавный ход без дёрганья. Идеально для старта.</span>
+            </button>
+            <button class="preset-card" onclick="applyTunePreset('balanced')">
+              <span class="pc-title">Сбалансировано</span>
+              <span class="pc-desc">Универсальный стандарт для большинства удочек.</span>
+            </button>
+            <button class="preset-card" onclick="applyTunePreset('turbo')">
+              <span class="pc-title">Турбо</span>
+              <span class="pc-desc">Резкий отклик под быстрый фарм на сильных удочках.</span>
+            </button>
+            <button class="preset-card" onclick="applyTunePreset('perfect')">
+              <span class="pc-title">Perfect Catch</span>
+              <span class="pc-desc">Жёсткий контроль для дёрганой рыбы (кальмар / редкие).</span>
+            </button>
+          </div>
+
+          <div class="grid-2" style="margin-top:12px">
+            <div class="card stack" id="tuneProCard">
+              <div class="card-title">PD-физика</div>
+              <div class="field"><label for="pKp">Kp <span class="val" id="vKp">0.58</span></label><input type="range" min="0.1" max="1.6" step="0.01" id="pKp" oninput="onRangeInput(this, 'vKp')" /><span class="micro-help">Сила реакции: выше — резче догоняет рыбу.</span></div>
+              <div class="field"><label for="pKd">Kd <span class="val" id="vKd">0.36</span></label><input type="range" min="0.05" max="1.2" step="0.01" id="pKd" oninput="onRangeInput(this, 'vKd')" /><span class="micro-help">Торможение: гасит перелёты мимо рыбы.</span></div>
+              <div class="field"><label for="pVel">Velocity Smoothing <span class="val" id="vVel">0.22</span></label><input type="range" min="0.05" max="0.8" step="0.01" id="pVel" oninput="onRangeInput(this, 'vVel')" /><span class="micro-help">Сглаживание скорости (меньше — быстрее отклик).</span></div>
+              <div class="field"><label for="pStop">Stopping Multiplier <span class="val" id="vStop">1.95</span></label><input type="range" min="0.5" max="4.0" step="0.05" id="pStop" oninput="onRangeInput(this, 'vStop')" /><span class="micro-help">За сколько заранее начинать отпускать кнопку.</span></div>
+              <div class="field"><label for="pSide">Side Bar Ratio <span class="val" id="vSide">0.68</span></label><input type="range" min="0.2" max="1.0" step="0.01" id="pSide" oninput="onRangeInput(this, 'vSide')" /><span class="micro-help">Доля полосы у краёв экрана для Perfect Catch.</span></div>
+            </div>
+
+            <div class="card stack">
+              <div class="card-title">Цвета (с пипеткой из Roblox) и тайминги</div>
+              <div class="grid-2">
+                <div class="field">
+                  <label for="pFishColor">FishColor</label>
+                  <div class="color-field">
+                    <input type="color" class="swatch-pick" id="pickFishColor" oninput="syncColorFromPicker('pFishColor', this.value)" aria-label="Выбрать FishColor" />
+                    <input class="ctrl mono" id="pFishColor" oninput="syncPickerFromText('pickFishColor', this.value)" />
+                    <button class="btn btn-sq" title="Взять цвет пипеткой с экрана" onclick="openEyedropper('pFishColor')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3 3"/><path d="M19.5 2.5a2.12 2.12 0 0 1 3 3L16 12l-4-4 6.5-5.5z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pArrowColor">ArrowColor</label>
+                  <div class="color-field">
+                    <input type="color" class="swatch-pick" id="pickArrowColor" oninput="syncColorFromPicker('pArrowColor', this.value)" aria-label="Выбрать ArrowColor" />
+                    <input class="ctrl mono" id="pArrowColor" placeholder="пусто = откл." oninput="syncPickerFromText('pickArrowColor', this.value)" />
+                    <button class="btn btn-sq" title="Взять цвет пипеткой с экрана" onclick="openEyedropper('pArrowColor')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3 3"/><path d="M19.5 2.5a2.12 2.12 0 0 1 3 3L16 12l-4-4 6.5-5.5z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pBarLeft">BarLeftColor</label>
+                  <div class="color-field">
+                    <input type="color" class="swatch-pick" id="pickBarLeft" oninput="syncColorFromPicker('pBarLeft', this.value)" aria-label="Выбрать BarLeftColor" />
+                    <input class="ctrl mono" id="pBarLeft" oninput="syncPickerFromText('pickBarLeft', this.value)" />
+                    <button class="btn btn-sq" title="Взять цвет пипеткой с экрана" onclick="openEyedropper('pBarLeft')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3 3"/><path d="M19.5 2.5a2.12 2.12 0 0 1 3 3L16 12l-4-4 6.5-5.5z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="pBarRight">BarRightColor</label>
+                  <div class="color-field">
+                    <input type="color" class="swatch-pick" id="pickBarRight" oninput="syncColorFromPicker('pBarRight', this.value)" aria-label="Выбрать BarRightColor" />
+                    <input class="ctrl mono" id="pBarRight" oninput="syncPickerFromText('pickBarRight', this.value)" />
+                    <button class="btn btn-sq" title="Взять цвет пипеткой с экрана" onclick="openEyedropper('pBarRight')">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22l1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="M15 6l3 3"/><path d="M19.5 2.5a2.12 2.12 0 0 1 3 3L16 12l-4-4 6.5-5.5z"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="field"><label for="pBarTol">Bar Tol</label><input class="ctrl mono" type="number" min="0" max="120" id="pBarTol" /></div>
+                <div class="field"><label for="pFishTol">Fish Tol</label><input class="ctrl mono" type="number" min="0" max="120" id="pFishTol" /></div>
+                <div class="field"><label for="pRestartDelay">Restart Delay (ms)</label><input class="ctrl mono" type="number" min="100" max="30000" id="pRestartDelay" /></div>
+                <div class="field"><label for="pCastHold">Cast Hold (ms)</label><input class="ctrl mono" type="number" min="100" max="5000" id="pCastHold" /></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOM -->
+        <section class="view" id="view-custom">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Кастомизация</h1>
+              <p class="page-sub">Темы, скин-паки .rpack, редактор HUD, звуки по редкости и интеграции</p>
+            </div>
+            <div class="head-actions">
+              <button class="btn" onclick="importSkinPack()">Импорт .rpack</button>
+              <button class="btn btn-primary" onclick="exportSkinPack()">Экспорт .rpack</button>
+            </div>
+          </div>
+
+          <div class="subtabs" data-group="custom">
+            <button class="subtab active" data-sub="style" onclick="switchSubTab('custom','style')">Стиль и фон</button>
+            <button class="subtab" data-sub="hud" onclick="switchSubTab('custom','hud')">HUD в игре</button>
+            <button class="subtab" data-sub="mgbar" onclick="switchSubTab('custom','mgbar')">Полоса мини-игры</button>
+            <button class="subtab" data-sub="sounds" onclick="switchSubTab('custom','sounds')">Звуки</button>
+            <button class="subtab" data-sub="integrations" onclick="switchSubTab('custom','integrations')">Трей и уведомления</button>
+          </div>
+
+          <!-- custom: style -->
+          <div class="subpane active" data-group="custom" data-sub="style">
+            <div class="grid-2">
+              <div class="card stack">
+                <div class="card-title">Темы и акценты</div>
+                <div class="theme-grid" id="themeGrid"></div>
+                <div class="row-between">
+                  <span class="muted-txt">Свой акцент</span>
+                  <div class="row-gap-sm">
+                    <input type="color" id="customAccent" onchange="setCustomAccent(this.value)" title="Основной акцент" />
+                    <input type="color" id="customAccent2" onchange="setCustomAccent2(this.value)" title="Вторичный акцент" />
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="uiFontSel">Шрифт</label>
+                    <div class="select-wrap">
+                      <select class="ctrl" id="uiFontSel" onchange="updateUiDesign()">
+                        <option value="inter">Современный (Sans)</option>
+                        <option value="rounded">Мягкий (Rounded)</option>
+                        <option value="mono">Терминал (Mono)</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="uiRadiusSel">Скругления</label>
+                    <div class="select-wrap">
+                      <select class="ctrl" id="uiRadiusSel" onchange="updateUiDesign()">
+                        <option value="sharp">Острые</option>
+                        <option value="soft">Мягкие</option>
+                        <option value="pill">Пилюля</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="field"><label for="tCardOp">Плотность карточек <span class="val" id="vCardOp">78%</span></label><input type="range" min="35" max="96" step="1" id="tCardOp" oninput="updateUiDesign()" /></div>
+              </div>
+
+              <div class="card stack">
+                <div class="card-title">Фон, обои и эффекты</div>
+                <div class="row-gap">
+                  <button class="btn btn-primary" onclick="pickWallpaper()">Свои обои / GIF</button>
+                  <button class="btn" onclick="removeWallpaper()">Вернуть гитару</button>
+                </div>
+                <div class="page-sub ellipsis" id="wpName">Встроенный фон: Чёрная электрогитара</div>
+                <div class="wp-cats" id="wpCatsMain">
+                  <button type="button" class="wp-cat active" onclick="setWpCat('all')">Все</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('uma')">Umamusume</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('shonen')">Сёнен</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('vibe')">Атмосфера</button>
+                </div>
+                <div class="wp-gallery" id="wpGalleryMain"></div>
+                <div class="field">
+                  <label for="bgEffectSel">Фоновый эффект</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="bgEffectSel" onchange="updateBgEffect()">
+                      <option value="strings">Струны электрогитары</option>
+                      <option value="rain">Ночной дождь</option>
+                      <option value="particles">Парящая пыль / искры</option>
+                      <option value="wave">Звуковая волна</option>
+                      <option value="none">Без эффекта</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label>Интенсивность анимации</label>
+                  <div class="seg" id="animSeg">
+                    <div class="seg-pill" id="segPill" aria-hidden="true"></div>
+                    <button data-mode="full" onclick="setAnimMode('full')">Полная</button>
+                    <button data-mode="minimal" onclick="setAnimMode('minimal')">Лёгкая</button>
+                    <button data-mode="static" onclick="setAnimMode('static')">Выкл</button>
+                  </div>
+                </div>
+                <div class="field"><label for="tDim">Затемнение <span class="val" id="vDim">42%</span></label><input type="range" min="0" max="90" step="1" id="tDim" oninput="updateWpSliders()" /></div>
+                <div class="field"><label for="tBlur">Размытие <span class="val" id="vBlur">0px</span></label><input type="range" min="0" max="20" step="1" id="tBlur" oninput="updateWpSliders()" /></div>
+                <div class="field"><label for="tPar">Параллакс <span class="val" id="vPar">45%</span></label><input type="range" min="0" max="100" step="5" id="tPar" oninput="updateWpSliders()" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- custom: HUD editor -->
+          <div class="subpane" data-group="custom" data-sub="hud">
+            <div class="card stack" style="margin-bottom:12px">
+              <div class="row-between">
+                <span class="card-title" style="margin:0">Живое превью капсулы</span>
+                <label class="sp-toggle">
+                  <input type="checkbox" class="hidden-check" id="hudEnabled" checked onchange="saveHudCfg()" />
+                  <span class="switch"></span>
+                  <span class="sp-lbl">Показывать в Roblox</span>
+                </label>
+              </div>
+              <div class="hud-preview-stage">
+                <div class="hud-preview-pill" id="hudPreviewPill">
+                  <span class="hp-brand">REELPULSE</span>
+                  <span class="hp-badge"><span class="hp-dot" id="hpDot"></span><span id="hpPhase">ЛОВЛЯ</span></span>
+                  <span class="hp-sep"></span>
+                  <span class="hp-stat" id="hpCatches"><b>24</b> рыб</span>
+                  <span class="hp-stat" id="hpRate">· 48/ч</span>
+                  <span class="hp-stat" id="hpTime">· 00:30:12</span>
+                  <div class="hp-goal"><div class="hp-goal-fill" id="hpGoalFill"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card stack">
+                <div class="card-title">Стиль и позиция</div>
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="hudStyle">Стиль</label>
+                    <div class="select-wrap">
+                      <select class="ctrl" id="hudStyle" onchange="saveHudCfg()">
+                        <option value="island">Dynamic Island</option>
+                        <option value="minimal">Минимализм</option>
+                        <option value="chip">Компактный чип</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="hudPos">Позиция</label>
+                    <div class="select-wrap">
+                      <select class="ctrl" id="hudPos" onchange="saveHudCfg()">
+                        <option value="top-center">Сверху по центру</option>
+                        <option value="top-left">Сверху слева</option>
+                        <option value="top-right">Сверху справа</option>
+                        <option value="bottom-center">Снизу по центру</option>
+                        <option value="bottom-left">Снизу слева</option>
+                        <option value="bottom-right">Снизу справа</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label for="hudOffX">Сдвиг X <span class="val" id="vHudX">0px</span></label><input type="range" min="-400" max="400" step="2" id="hudOffX" oninput="saveHudCfg(true)" /></div>
+                  <div class="field"><label for="hudOffY">Отступ Y <span class="val" id="vHudY">82px</span></label><input type="range" min="10" max="300" step="2" id="hudOffY" oninput="saveHudCfg(true)" /></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label for="hudScale">Масштаб <span class="val" id="vHudScale">100%</span></label><input type="range" min="75" max="140" step="5" id="hudScale" oninput="saveHudCfg(true)" /></div>
+                  <div class="field"><label for="hudOpacity">Прозрачность <span class="val" id="vHudOp">96%</span></label><input type="range" min="35" max="100" step="1" id="hudOpacity" oninput="saveHudCfg(true)" /></div>
+                </div>
+                <div class="row-between">
+                  <span class="muted-txt">Цвет акцента HUD</span>
+                  <input type="color" id="hudAccent" value="#ffffff" onchange="saveHudCfg()" />
+                </div>
+              </div>
+              <div class="card stack">
+                <div class="card-title">Что показывать</div>
+                <label class="toggle-row"><span>Скрывать когда на паузе</span><input type="checkbox" class="hidden-check" id="hudHideIdle" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Счётчик улова</span><input type="checkbox" class="hidden-check" id="hudShowCatches" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Скорость (рыб/час)</span><input type="checkbox" class="hidden-check" id="hudShowRate" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Таймер сессии</span><input type="checkbox" class="hidden-check" id="hudShowTime" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Текущая фаза</span><input type="checkbox" class="hidden-check" id="hudShowPhase" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Название профиля</span><input type="checkbox" class="hidden-check" id="hudShowProfile" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Прогресс-бар цели</span><input type="checkbox" class="hidden-check" id="hudShowGoal" onchange="saveHudCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Эквалайзер</span><input type="checkbox" class="hidden-check" id="hudShowEq" onchange="saveHudCfg()" /><span class="switch"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- custom: Minigame Bar Customizer -->
+          <div class="subpane" data-group="custom" data-sub="mgbar">
+            <div class="card stack" style="margin-bottom:12px">
+              <div class="row-between">
+                <span class="card-title" style="margin:0">Живое превью полосы мини-игры</span>
+                <div class="row-gap">
+                  <button class="btn btn-xs btn-primary" onclick="previewMgBarInRoblox()">Показать в Roblox (4 сек)</button>
+                  <label class="sp-toggle">
+                    <input type="checkbox" class="hidden-check" id="mgEnabled" checked onchange="saveMgBarCfg()" />
+                    <span class="switch"></span>
+                    <span class="sp-lbl">Вкл</span>
+                  </label>
+                </div>
+              </div>
+              <div class="hud-preview-stage" style="min-height:92px">
+                <div class="mg-preview-wrap">
+                  <span class="mg-preview-lbl" id="mgPrevLbl">ЛОВЛЯ</span>
+                  <div class="mg-preview-bar" id="mgPrevBar"><div class="mg-preview-fill" id="mgPrevFill"></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card stack">
+                <div class="card-title">Стиль и цвета</div>
+                <div class="field">
+                  <label for="mgStyle">Стиль полосы</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="mgStyle" onchange="saveMgBarCfg()">
+                      <option value="neon-glow">Неоновое свечение</option>
+                      <option value="photo">Своё фото / Аниме-арт</option>
+                      <option value="guitar-wave">Волна электрогитары</option>
+                      <option value="obsidian">Матовое стекло</option>
+                      <option value="minimal-line">Минималистичная линия</option>
+                      <option value="rainbow">RGB перелив</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row-gap">
+                  <button class="btn btn-primary" onclick="pickMgBarPhoto()">Своё фото / GIF</button>
+                  <button class="btn" onclick="removeMgBarPhoto()">Убрать фото</button>
+                </div>
+                <div class="page-sub ellipsis" id="mgPhotoName">Фото не выбрано</div>
+                <div class="wp-cats" id="wpCatsBar">
+                  <button type="button" class="wp-cat active" onclick="setWpCat('all')">Все</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('uma')">Umamusume</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('shonen')">Сёнен</button>
+                  <button type="button" class="wp-cat" onclick="setWpCat('vibe')">Атмосфера</button>
+                </div>
+                <div class="wp-gallery" id="wpGalleryBar"></div>
+                <div class="grid-2">
+                  <div class="field"><label for="mgPhotoY">Сдвиг фото Y <span class="val" id="vMgPy">35%</span></label><input type="range" min="0" max="100" step="1" id="mgPhotoY" oninput="saveMgBarCfg(true)" /></div>
+                  <div class="field"><label for="mgPhotoDim">Затемнение <span class="val" id="vMgPd">28%</span></label><input type="range" min="0" max="85" step="1" id="mgPhotoDim" oninput="saveMgBarCfg(true)" /></div>
+                </div>
+                <div class="field"><label for="mgPhotoBlur">Размытие фото <span class="val" id="vMgPb">0px</span></label><input type="range" min="0" max="8" step="1" id="mgPhotoBlur" oninput="saveMgBarCfg(true)" /></div>
+                <div class="row-between">
+                  <span class="muted-txt">Цвета градиента</span>
+                  <div class="row-gap-sm">
+                    <input type="color" id="mgColor1" value="#60a5fa" onchange="saveMgBarCfg()" title="Цвет 1" />
+                    <input type="color" id="mgColor2" value="#e879f9" onchange="saveMgBarCfg()" title="Цвет 2" />
+                  </div>
+                </div>
+                <div class="field"><label for="mgGlow">Свечение <span class="val" id="vMgGlow">75%</span></label><input type="range" min="0" max="100" step="1" id="mgGlow" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgOpacity">Прозрачность <span class="val" id="vMgOp">92%</span></label><input type="range" min="30" max="100" step="1" id="mgOpacity" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgSpeed">Скорость анимации <span class="val" id="vMgSpd">1.2x</span></label><input type="range" min="30" max="300" step="10" id="mgSpeed" oninput="saveMgBarCfg(true)" /></div>
+              </div>
+              <div class="card stack">
+                <div class="card-title">Размер и положение</div>
+                <div class="field"><label for="mgWidth">Ширина <span class="val" id="vMgW">440px</span></label><input type="range" min="200" max="820" step="10" id="mgWidth" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgHeight">Высота <span class="val" id="vMgH">36px</span></label><input type="range" min="10" max="110" step="2" id="mgHeight" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgOffsetY">Сдвиг ниже в игре <span class="val" id="vMgOy">+16px</span></label><input type="range" min="-30" max="60" step="1" id="mgOffsetY" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgRadius">Скругление <span class="val" id="vMgRad">10px</span></label><input type="range" min="0" max="40" step="1" id="mgRadius" oninput="saveMgBarCfg(true)" /></div>
+                <div class="field"><label for="mgPosY">Резервная позиция (тест) <span class="val" id="vMgY">76%</span></label><input type="range" min="35" max="96" step="1" id="mgPosY" oninput="saveMgBarCfg(true)" /></div>
+                <label class="toggle-row"><span>Показывать фазу над полосой</span><input type="checkbox" class="hidden-check" id="mgShowLabel" onchange="saveMgBarCfg()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Держать всегда видимой в Roblox</span><input type="checkbox" class="hidden-check" id="mgAlwaysShow" onchange="saveMgBarCfg()" /><span class="switch"></span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- custom: sounds -->
+          <div class="subpane" data-group="custom" data-sub="sounds">
+            <div class="card stack">
+              <div class="row-between">
+                <div class="card-title" style="margin:0">Звуки по редкости и событиям</div>
+                <div class="field" style="width:190px"><label for="sfxVol">Громкость <span class="val" id="vVol">70%</span></label><input type="range" min="0" max="100" step="1" id="sfxVol" oninput="updateSfx()" /></div>
+              </div>
+              <div class="sfx-slots" id="sfxSlotsHost"></div>
+              <p class="hint-line">Если выбран свой MP3/WAV/OGG — файл сохраняется в <code>studio/sounds/</code> и попадает в экспорт .rpack.</p>
+            </div>
+          </div>
+
+          <!-- custom: tray, webhooks & changelog -->
+          <div class="subpane" data-group="custom" data-sub="integrations">
+            <div class="grid-2">
+              <div class="card stack">
+                <div class="card-title">Окно и системный трей</div>
+                <label class="toggle-row"><span>Сворачивать в трей при закрытии (×)</span><input type="checkbox" class="hidden-check" id="cfgCloseTray" onchange="saveTrayPrefs()" /><span class="switch"></span></label>
+                <label class="toggle-row"><span>Сворачивать в трей кнопкой «–»</span><input type="checkbox" class="hidden-check" id="cfgMinTray" onchange="saveTrayPrefs()" /><span class="switch"></span></label>
+                <div class="card-title" style="margin-top:8px">Обновления и что нового</div>
+                <div class="row-gap">
+                  <button class="btn" onclick="checkUpdateManual()">Проверить обновления</button>
+                  <button class="btn" onclick="openChangelog()">Что нового</button>
+                </div>
+                <div class="page-sub" id="updStatusLine">Установлена актуальная версия.</div>
+              </div>
+
+              <div class="card stack">
+                <div class="row-between">
+                  <div class="card-title" style="margin:0">Discord / Telegram уведомления</div>
+                  <label class="sp-toggle">
+                    <input type="checkbox" class="hidden-check" id="ntEnabled" onchange="saveNotifyCfg()" />
+                    <span class="switch"></span>
+                  </label>
+                </div>
+                <div class="field"><label for="ntDiscord">Discord Webhook URL</label><input class="ctrl mono" id="ntDiscord" placeholder="https://discord.com/api/webhooks/..." /></div>
+                <div class="grid-2">
+                  <div class="field"><label for="ntTgTok">Telegram Bot Token</label><input class="ctrl mono" id="ntTgTok" type="password" placeholder="123456:ABC..." /></div>
+                  <div class="field"><label for="ntTgChat">Telegram Chat ID</label><input class="ctrl mono" id="ntTgChat" placeholder="123456789" /></div>
+                </div>
+                <div class="field">
+                  <label for="ntMinRar">Редкость для оповещений</label>
+                  <div class="select-wrap">
+                    <select class="ctrl" id="ntMinRar">
+                      <option value="Rare">Rare и выше</option>
+                      <option value="Legendary">Legendary и выше</option>
+                      <option value="Mythical">Mythical и выше</option>
+                      <option value="Exotic">Exotic / Secret+</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="row-gap">
+                  <label class="mini-chk"><input type="checkbox" id="ntOnRare" checked /> Редкая рыба</label>
+                  <label class="mini-chk"><input type="checkbox" id="ntOnGoal" checked /> Цель</label>
+                  <label class="mini-chk"><input type="checkbox" id="ntOnDisc" checked /> Вылет Roblox</label>
+                </div>
+                <div class="row-gap">
+                  <button class="btn btn-primary" onclick="saveNotifyCfg()">Сохранить</button>
+                  <button class="btn" onclick="testNotifySend()">Отправить тест</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Custom Dark Modal (replaces native prompt/confirm) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-text" id="modalText"></p>
+      <input class="ctrl mono" id="modalInput" autocomplete="off" />
+      <div class="modal-actions">
+        <button class="btn" id="modalCancel">Отмена</button>
+        <button class="btn btn-primary" id="modalOk">Готово</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Doctor Diagnostics Modal -->
+  <div class="modal-backdrop" id="doctorBackdrop" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:10px">
+        <h2 class="modal-title" style="margin:0">Диагностика системы</h2>
+        <button class="btn btn-xs" onclick="refreshDoctor()">Повторить</button>
+      </div>
+      <div class="doc-list" id="doctorList"></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="openWizard(); closeOverlay('doctorBackdrop')">Мастер настройки</button>
+        <button class="btn btn-primary" onclick="closeOverlay('doctorBackdrop')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Backups Modal -->
+  <div class="modal-backdrop" id="backupsBackdrop" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+      <h2 class="modal-title">История сохранений профиля</h2>
+      <div class="doc-list" id="backupsList"></div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeOverlay('backupsBackdrop')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Run Onboarding Wizard (3 clear steps for beginners) -->
+  <div class="modal-backdrop" id="wizardBackdrop" aria-hidden="true">
+    <div class="modal modal-wide" role="dialog" aria-modal="true">
+      <div class="row-between" style="margin-bottom:8px">
+        <span class="meta-chip" id="wizStepTag">Шаг 1 из 3</span>
+        <button class="link-btn" onclick="finishWizard()">Пропустить</button>
+      </div>
+      <div class="wiz-body" id="wizBody"></div>
+      <div class="modal-actions">
+        <button class="btn" id="wizBack" onclick="wizNav(-1)">Назад</button>
+        <button class="btn btn-primary" id="wizNext" onclick="wizNav(1)">Дальше</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="ota-pill" id="otaPill" aria-live="polite">
+    <div class="ota-meta">
+      <span class="ota-title" id="otaTitle">Доступно обновление</span>
+      <span class="ota-sub" id="otaSub">delta-патч</span>
+    </div>
+    <button class="btn btn-primary btn-sm" id="otaApplyBtn" onclick="applyStudioUpdate()">Обновить</button>
+  </div>
+
+  <div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const facts = [
+        "Создатель этого макроса — frozen.",
+        "Стандартный строй гитары: E–A–D–G–B–E.",
+        "Открытая 6-я струна E2 — ровно 82.41 Гц.",
+        "Флажолет на 12-м ладу звучит на октаву выше.",
+        "В режиме Turbo отклик ReelPulse — до 6 мс.",
+        "Матовый корпус не бликует при ночной рыбалке.",
+        "Все 6 струн в ReelPulse настроены на свою частоту.",
+        "Сделано вручную под Roblox Fisch — без лагов.",
+      ];
+      const f = facts[Math.floor(Math.random() * facts.length)];
+      const el = document.getElementById("splashFactText");
+      if (el) el.textContent = f;
+    })();
+  </script>
+  <script src="canvas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

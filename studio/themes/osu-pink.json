@@ -1,0 +1,14 @@
+{
+  "id": "osu-pink",
+  "name": "osu! Pink",
+  "accent": "#ff66aa",
+  "accent2": "#aa92ff",
+  "bg": "#0f0d14",
+  "surface": "rgba(22, 18, 30, 0.72)",
+  "surfaceSolid": "#16121e",
+  "border": "rgba(255, 255, 255, 0.09)",
+  "text": "#f7f5fa",
+  "muted": "#a69eb6",
+  "dim": 0.56,
+  "blur": 10
+}

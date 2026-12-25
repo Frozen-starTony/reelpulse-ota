@@ -1,0 +1,14 @@
+{
+  "id": "emerald",
+  "name": "Jade Pulse",
+  "accent": "#34d399",
+  "accent2": "#22d3ee",
+  "bg": "#081210",
+  "surface": "rgba(12, 26, 22, 0.75)",
+  "surfaceSolid": "#0c1a16",
+  "border": "rgba(110, 231, 183, 0.10)",
+  "text": "#ecfdf5",
+  "muted": "#8cb3a6",
+  "dim": 0.58,
+  "blur": 10
+}

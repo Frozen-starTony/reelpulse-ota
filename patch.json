@@ -1,0 +1,173 @@
+{
+  "version": "6.4.5",
+  "min_shell_version": "6.4.0",
+  "notes": "Оптимизация под разные ПК и ноуты (DPI v2, GetClientRect, Eco/60 FPS, OCR), закрытый CDN-OTA",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.0/ReelPulse.exe",
+  "files": {
+    "ui/app.js": {
+      "sha256": "59a3f995fbbb7d6dc1425e249892ae132e353590e50138d0ebcf2273fce84d6c",
+      "size": 94430,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
+    },
+    "ui/canvas.js": {
+      "sha256": "038db4d715e24d45adcb9acbe5c553aa4d02a36b9fb37ace687b95d3a61486d4",
+      "size": 17997,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/canvas.js"
+    },
+    "ui/guitar_bg.jpg": {
+      "sha256": "f55131785a03537535394a1cf2b330aa7fdb9e6ff4861892f5c97b7e4019eb2c",
+      "size": 387517,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
+    },
+    "ui/index.html": {
+      "sha256": "ce5af0694650bda2647c90e282b78a60f57acb92291a558edb9b859f39d4e1aa",
+      "size": 68815,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
+    },
+    "ui/logo.png": {
+      "sha256": "f64fb78aad9c0ca0cdd395e6f199953d7afa00140fc9a9310b019bf1ba98e1d3",
+      "size": 6869,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
+    },
+    "ui/styles.css": {
+      "sha256": "c063dbecf2b7ffe893b70f43e600d3a091183896389dd12117591966d382b0e0",
+      "size": 55017,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
+    },
+    "hot/hud.pyc": {
+      "sha256": "c58a19f806fc41174518c71236cd6ff1256a83ad6b0bed093e875320524ab8f3",
+      "size": 53807,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/hud.pyc"
+    },
+    "hot/minigame_bar.pyc": {
+      "sha256": "fefacaffa9bf4e6af8fbabb9cfa14fc704fb748b75a7babbe32ae3528221a1fe",
+      "size": 59785,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/minigame_bar.pyc"
+    },
+    "hot/chat_tracker.pyc": {
+      "sha256": "d5d18255659194a09ac92b85ac90badd385a3ee4c988f9108e86e366cf539f11",
+      "size": 57128,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/chat_tracker.pyc"
+    },
+    "hot/chat_zone.pyc": {
+      "sha256": "97fd84d65ec19fa1933073d9aa9f927c0665b8c8b72934eb76d37470404c8321",
+      "size": 35315,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/chat_zone.pyc"
+    },
+    "hot/smart_pause.pyc": {
+      "sha256": "38dbe92e36c1d10baaa4c61fc7d78d934bf2ee3177a2bb521f113f3797226190",
+      "size": 13381,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/smart_pause.pyc"
+    },
+    "hot/updater.pyc": {
+      "sha256": "c4750165cb037d58c6c8dd47636615c619c6b2214074940feee68e43dbecbdd1",
+      "size": 24012,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/updater.pyc"
+    },
+    "hot/diagnostics.pyc": {
+      "sha256": "ec883a2c6bef6583edc53a2d6aeb2f43caf2058ec16a983ca30efd34adcb0553",
+      "size": 21338,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/diagnostics.pyc"
+    },
+    "hot/color_picker.pyc": {
+      "sha256": "06afaa9003d3ebda177c7fc9a4acfe4194233f7c3c593c82ad46341dcc00ac11",
+      "size": 22503,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/color_picker.pyc"
+    },
+    "hot/tray.pyc": {
+      "sha256": "265cf68ef9e815c6a21e0e1d46d7e1f79bbb749977fa1560b1e4a7f0cf66e191",
+      "size": 15704,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/tray.pyc"
+    },
+    "hot/skin_packs.pyc": {
+      "sha256": "7ac394fb35e4e0d87b97d2e4042cbd2837e91ac918a79918bf11aa58353d8bc4",
+      "size": 7672,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/skin_packs.pyc"
+    },
+    "hot/notifier.pyc": {
+      "sha256": "0523812ac37f0601da04df660751858d27a5e68fb2d4ef06519fa6e497842613",
+      "size": 9260,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/notifier.pyc"
+    },
+    "ocr_worker.ps1": {
+      "sha256": "ac5de6155b89924d2273db85e3715e8880f4b5d4253ca167e3c4fe188e0c189d",
+      "size": 3825,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ocr_worker.ps1"
+    },
+    "themes/emerald.json": {
+      "sha256": "3a64194de73bd665a9cd4c8c2100aa181dcffa3d06b7f2e25774ed66027fdf30",
+      "size": 293,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/emerald.json"
+    },
+    "themes/mono.json": {
+      "sha256": "26f812f32cc600e5c24634ffddaf82e6a22c38008e56539c33154e48eeac37d9",
+      "size": 291,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/mono.json"
+    },
+    "themes/noir-guitar.json": {
+      "sha256": "9c075164709e7272af69f8032ba2d011ff30a337150d94db24e66123abaf8091",
+      "size": 297,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/noir-guitar.json"
+    },
+    "themes/ocean.json": {
+      "sha256": "67649a3fa22c933b5c9a49c9b474aee15c6069fa4a3365a833626953b40039d3",
+      "size": 294,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/ocean.json"
+    },
+    "themes/osu-pink.json": {
+      "sha256": "377f565695f8fcd4fd819a7951c468c093dfd86524b6918ed75a8dd2b5c5f626",
+      "size": 293,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/osu-pink.json"
+    },
+    "themes/sakura.json": {
+      "sha256": "c37747f995c2d7386adbeb4ef7e67a1da1e4e00d03baa08ed2bda13505bb2c50",
+      "size": 288,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/sakura.json"
+    },
+    "themes/violet.json": {
+      "sha256": "4f10301eecd22be2df5715446478290a7cededd89c5fde8ff412d170f6529772",
+      "size": 297,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/themes/violet.json"
+    },
+    "Profiles/Default.ini": {
+      "sha256": "04070a5c9de21c1d89dd6d19ea78e1f4dea2f9f119a1646239722d957335b82f",
+      "size": 2145,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/Default.ini"
+    },
+    "Profiles/AstraeusSerenade_PerfectCatch.ini": {
+      "sha256": "0bf67d94999539821b470379906341cb22739f01f1a73ef95afb83db034e0692",
+      "size": 2158,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/AstraeusSerenade_PerfectCatch.ini"
+    },
+    "Profiles/FatesBlade.ini": {
+      "sha256": "8759a7582ebf2cc8cfc82cdd489ea93a439352b48bc6e8a21771360d5af5420d",
+      "size": 2156,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/FatesBlade.ini"
+    },
+    "Profiles/FatesBlade_PerfectCatch.ini": {
+      "sha256": "27687ad9f3a9accef147244503f0ebbd4c94e7a7364936b70e08a5d45188ec0f",
+      "size": 2148,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/FatesBlade_PerfectCatch.ini"
+    },
+    "Profiles/NicosYarncaster_PerfectCatch.ini": {
+      "sha256": "0b3a1289200f686999233ed5bac71cd5e0e6d5c12b6cd1c42c398bf6ca2ab40a",
+      "size": 2144,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/NicosYarncaster_PerfectCatch.ini"
+    },
+    "Profiles/PerfectCatch_Squid.ini": {
+      "sha256": "672111152d8bc18e55c9db3118baccabac9c8c0165b0ebb90c2f8ac06efd4bd4",
+      "size": 2146,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/PerfectCatch_Squid.ini"
+    },
+    "Profiles/RainbowCluster_PerfectCatch.ini": {
+      "sha256": "59296a85ecfc55769eff83d59ae99e6eaad3bd91e2cb77c0dc5e8a04fdc621fc",
+      "size": 2053,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/Profiles/RainbowCluster_PerfectCatch.ini"
+    },
+    "FischUltimate.exe": {
+      "sha256": "dd074c3722cefb3117e60b18184fcaddb2be04edad3bc49a5821ebdffb845a8d",
+      "size": 1698304,
+      "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe"
+    }
+  }
+}

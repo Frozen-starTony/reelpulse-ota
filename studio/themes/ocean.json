@@ -1,0 +1,14 @@
+{
+  "id": "ocean",
+  "name": "Abyssal Ocean",
+  "accent": "#38bdf8",
+  "accent2": "#6366f1",
+  "bg": "#080d14",
+  "surface": "rgba(13, 21, 33, 0.75)",
+  "surfaceSolid": "#0d1521",
+  "border": "rgba(148, 197, 255, 0.10)",
+  "text": "#f0f7ff",
+  "muted": "#8da4be",
+  "dim": 0.58,
+  "blur": 10
+}
