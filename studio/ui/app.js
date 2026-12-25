@@ -665,6 +665,15 @@ function dismissSplash() {
   if (fill) fill.style.width = "100%";
   if (st) st.textContent = "Готово";
   document.body.classList.add("app-ready");
+  // Auto-open the sleek Studio License & HWID modal if no verified key yet
+  setTimeout(async () => {
+    try {
+      if (API && API.get_license_info) {
+        const li = await API.get_license_info();
+        if (li && !li.licensed) openLicenseModal();
+      }
+    } catch (e) {}
+  }, 450);
   if (sp) {
     sp.classList.add("done");
     sp.setAttribute("aria-hidden", "true");
@@ -685,7 +694,7 @@ setTimeout(() => { if (!splashClosed) dismissSplash(); }, 6500);
 function handleStartStop() {
   if (window.GuitarFX) window.GuitarFX.strum(10, 34);
   if (!API) return;
-  if (liveState.engine_alive && !liveState.licensed) {
+  if (!liveState.licensed) {
     openLicenseModal();
     return;
   }
@@ -1228,7 +1237,15 @@ async function pollLive() {
     const waveBar = document.getElementById("waveBar");
     const waveState = document.getElementById("waveState");
 
-    if (!st.engine_alive) {
+    if (!st.licensed) {
+      pill.className = "status-pill warn";
+      ltxt.textContent = "НЕТ КЛЮЧА";
+      btn.classList.remove("running");
+      lbl.textContent = "АКТИВИРОВАТЬ";
+      icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
+      waveBar.classList.remove("active");
+      waveState.textContent = "ТРЕБУЕТСЯ КЛЮЧ";
+    } else if (!st.engine_alive) {
       pill.className = "status-pill";
       ltxt.textContent = "ЗАПУСК";
       btn.classList.remove("running");
@@ -1236,14 +1253,6 @@ async function pollLive() {
       icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
       waveBar.classList.remove("active");
       waveState.textContent = "ОЖИДАНИЕ ДВИЖКА";
-    } else if (!st.licensed) {
-      pill.className = "status-pill warn";
-      ltxt.textContent = "НЕТ КЛЮЧА";
-      btn.classList.remove("running");
-      lbl.textContent = "СТАРТ";
-      icon.innerHTML = '<polygon points="6 4 20 12 6 20 6 4"/>';
-      waveBar.classList.remove("active");
-      waveState.textContent = "ТРЕБУЕТСЯ КЛЮЧ";
     } else if (st.running) {
       pill.className = "status-pill fishing";
       ltxt.textContent = "ЛОВИТ";
@@ -1273,14 +1282,9 @@ async function pollLive() {
 
     const lic = document.getElementById("licStat");
     const licDot = document.getElementById("licDot");
-    if (!st.engine_alive) {
-      lic.textContent = "—";
-      licDot.className = "ns-dot";
-    } else {
-      lic.textContent = st.licensed ? "OK" : "Нет";
-      lic.style.color = st.licensed ? "#f4f4f6" : "#f87171";
-      licDot.className = "ns-dot " + (st.licensed ? "ok" : "bad");
-    }
+    lic.textContent = st.licensed ? "OK" : "Нет";
+    lic.style.color = st.licensed ? "#f4f4f6" : "#f87171";
+    licDot.className = "ns-dot " + (st.licensed ? "ok" : "bad");
 
     if (st.hwid) {
       currentHwid = st.hwid;
