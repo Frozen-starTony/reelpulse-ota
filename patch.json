@@ -1,8 +1,8 @@
 {
-  "version": "6.4.19",
-  "min_shell_version": "6.4.8",
-  "notes": "Тёмные скроллбары по всему приложению, фикс статуса OCR (Beta) в Докторе",
-  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
+  "version": "6.4.20",
+  "min_shell_version": "6.4.20",
+  "notes": "Защита от скриншотов и записи (WDA_EXCLUDEFROMCAPTURE) + авто-сброс пересланной папки с чужим HWID + онлайн-проверка ключа при старте",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.20/ReelPulse.exe",
   "files": {
     "ui/app.js": {
       "sha256": "210f28c55ca524018d4b63e60d8489461e4051cef45254d287a232d437fb432f",
@@ -20,7 +20,7 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "474de95f0272aa925ac00e1fde0b81f4e73dffb6a8227430507bbf4850d5e09f",
+      "sha256": "c7af9f80d37415229c24d465a082a2c8cd63af0b0669a5c60b2a3dc998f8133f",
       "size": 76765,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
