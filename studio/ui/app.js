@@ -573,10 +573,49 @@ async function resetTrackerStats() {
   }
 }
 
-// ── Zen Wallpaper-Only Mode + Bouncing DVD-Style REELPULSE Watermark ─────────
-const _DVD_COLORS = ["#f4f4f6", "#60a5fa", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#38bdf8", "#fb7185"];
+// ── Zen Wallpaper-Only Mode + Premium Orbital DVD REELPULSE Screensaver ──────
+const _DVD_COLORS = ["#f8fafc", "#67e8f9", "#c4b5fd", "#f9a8d4", "#6ee7b7", "#fcd34d", "#93c5fd", "#fda4af"];
+const _DVD_TRAIL_N = 5;
 let _zenRaf = 0;
-let _dvdState = { x: 80, y: 80, vx: 112, vy: 86, ci: 0, lastTs: 0 };
+let _zenClockTimer = 0;
+let _dvdTrailEls = [];
+let _dvdHistory = [];
+let _dvdState = { x: 100, y: 90, vx: 118, vy: 88, ci: 0, lastTs: 0, frame: 0 };
+
+function _updateZenClock() {
+  const c = document.getElementById("zenClock");
+  if (!c) return;
+  const now = new Date();
+  c.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+}
+
+function _ensureDvdTrail() {
+  if (_dvdTrailEls.length) return;
+  const host = document.getElementById("zenTrail");
+  if (!host) return;
+  host.innerHTML = "";
+  _dvdTrailEls = [];
+  for (let i = 0; i < _DVD_TRAIL_N; i++) {
+    const g = document.createElement("span");
+    g.className = "zen-ghost";
+    g.textContent = "REELPULSE";
+    g.style.fontStyle = "italic";
+    g.style.opacity = "0";
+    host.appendChild(g);
+    _dvdTrailEls.push(g);
+  }
+}
+
+function _triggerCornerBurst(cx, cy, color) {
+  const rp = document.getElementById("zenRipple");
+  if (!rp) return;
+  rp.style.left = `${cx}px`;
+  rp.style.top = `${cy}px`;
+  rp.style.borderColor = color;
+  rp.classList.remove("burst");
+  void rp.offsetWidth;
+  rp.classList.add("burst");
+}
 
 function _dvdStep(ts) {
   if (!document.body.classList.contains("zen-mode")) {
@@ -590,16 +629,17 @@ function _dvdStep(ts) {
   const dt = Math.min(0.05, Math.max(0.001, (ts - _dvdState.lastTs) / 1000));
   _dvdState.lastTs = ts;
 
-  const maxX = Math.max(0, host.clientWidth - el.offsetWidth);
-  const maxY = Math.max(0, host.clientHeight - el.offsetHeight);
+  const pad = 10;
+  const maxX = Math.max(pad, host.clientWidth - el.offsetWidth - pad);
+  const maxY = Math.max(pad, host.clientHeight - el.offsetHeight - pad);
   let nx = _dvdState.x + _dvdState.vx * dt;
   let ny = _dvdState.y + _dvdState.vy * dt;
   let hitX = false;
   let hitY = false;
 
-  if (nx <= 0) { nx = 0; _dvdState.vx = Math.abs(_dvdState.vx); hitX = true; }
+  if (nx <= pad) { nx = pad; _dvdState.vx = Math.abs(_dvdState.vx); hitX = true; }
   else if (nx >= maxX) { nx = maxX; _dvdState.vx = -Math.abs(_dvdState.vx); hitX = true; }
-  if (ny <= 0) { ny = 0; _dvdState.vy = Math.abs(_dvdState.vy); hitY = true; }
+  if (ny <= pad) { ny = pad; _dvdState.vy = Math.abs(_dvdState.vy); hitY = true; }
   else if (ny >= maxY) { ny = maxY; _dvdState.vy = -Math.abs(_dvdState.vy); hitY = true; }
 
   _dvdState.x = nx;
@@ -607,14 +647,35 @@ function _dvdStep(ts) {
 
   if (hitX || hitY) {
     _dvdState.ci = (_dvdState.ci + 1) % _DVD_COLORS.length;
-    el.style.color = _DVD_COLORS[_dvdState.ci];
-    if (hitX && hitY) {
-      el.classList.remove("corner-hit");
-      void el.offsetWidth;
-      el.classList.add("corner-hit");
+    const col = _DVD_COLORS[_dvdState.ci];
+    el.style.color = col;
+    el.classList.remove("wall-hit");
+    void el.offsetWidth;
+    el.classList.add("wall-hit");
+    // Celebrate corner hits (or near-corner within 14px)
+    const nearX = (nx <= pad + 14) || (nx >= maxX - 14);
+    const nearY = (ny <= pad + 14) || (ny >= maxY - 14);
+    if (nearX && nearY) {
+      _triggerCornerBurst(nx + el.offsetWidth / 2, ny + el.offsetHeight / 2, col);
     }
   }
   el.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+
+  // Soft motion echo trail sampled every 3 frames
+  _dvdState.frame++;
+  if (_dvdState.frame % 3 === 0) {
+    _dvdHistory.unshift({ x: nx + 32, y: ny, c: _DVD_COLORS[_dvdState.ci] });
+    if (_dvdHistory.length > _DVD_TRAIL_N) _dvdHistory.length = _DVD_TRAIL_N;
+    for (let i = 0; i < _dvdTrailEls.length; i++) {
+      const h = _dvdHistory[i];
+      const g = _dvdTrailEls[i];
+      if (!h) { g.style.opacity = "0"; continue; }
+      g.style.color = h.c;
+      g.style.opacity = String((0.18 * (1 - i / _DVD_TRAIL_N)).toFixed(3));
+      g.style.transform = `translate3d(${h.x.toFixed(1)}px, ${h.y.toFixed(1)}px, 0) scale(${(1 - i * 0.02).toFixed(3)})`;
+    }
+  }
+
   _zenRaf = requestAnimationFrame(_dvdStep);
 }
 
@@ -628,15 +689,20 @@ function toggleZenMode(forceState) {
   const ov = document.getElementById("zenOverlay");
   if (ov) ov.setAttribute("aria-hidden", on ? "false" : "true");
   if (on) {
+    _ensureDvdTrail();
+    _dvdHistory = [];
+    _updateZenClock();
+    if (_zenClockTimer) clearInterval(_zenClockTimer);
+    _zenClockTimer = setInterval(_updateZenClock, 10000);
     const el = document.getElementById("zenDvd");
     if (el) {
       el.style.color = _DVD_COLORS[_dvdState.ci];
       _dvdState.lastTs = 0;
     }
     if (!_zenRaf) _zenRaf = requestAnimationFrame(_dvdStep);
-  } else if (_zenRaf) {
-    cancelAnimationFrame(_zenRaf);
-    _zenRaf = 0;
+  } else {
+    if (_zenRaf) { cancelAnimationFrame(_zenRaf); _zenRaf = 0; }
+    if (_zenClockTimer) { clearInterval(_zenClockTimer); _zenClockTimer = 0; }
   }
 }
 

@@ -71,7 +71,7 @@
           <span class="brand-mark" style="display:none" aria-hidden="true"></span>
           <span>REELPULSE</span>
         </button>
-        <span class="ver-tag" id="verTag">v6.4.11</span>
+        <span class="ver-tag" id="verTag">v6.4.12</span>
         <span class="status-pill" id="livePill">
           <span class="dot"></span>
           <span id="liveText">ЗАПУСК</span>
@@ -1085,12 +1085,20 @@
     <button class="btn btn-primary btn-sm" id="otaApplyBtn" onclick="applyStudioUpdate()">Обновить</button>
   </div>
 
-  <!-- Zen Wallpaper-Only Mode + Bouncing DVD-Style REELPULSE Watermark -->
+  <!-- Zen Wallpaper-Only Mode + Premium Orbital DVD-Style REELPULSE Watermark -->
   <div class="zen-overlay" id="zenOverlay" aria-hidden="true" onclick="toggleZenMode(false)">
+    <div class="zen-vignette" aria-hidden="true"></div>
+    <div class="zen-trail" id="zenTrail" aria-hidden="true"></div>
+    <div class="zen-ripple" id="zenRipple" aria-hidden="true"></div>
     <div class="zen-dvd" id="zenDvd" aria-hidden="true">
-      <img class="zen-dvd-logo" src="logo.png" alt="" onerror="this.style.display='none'" />
-      <span class="zen-dvd-text">REELPULSE</span>
+      <div class="zen-dvd-top">
+        <img class="zen-dvd-logo" src="logo.png" alt="" onerror="this.style.display='none'" />
+        <span class="zen-dvd-text">REELPULSE</span>
+      </div>
+      <div class="zen-dvd-arc"></div>
+      <span class="zen-dvd-sub">BY FROZEN</span>
     </div>
+    <div class="zen-clock" id="zenClock" aria-hidden="true">--:--</div>
     <button type="button" class="zen-exit-hint" onclick="event.stopPropagation(); toggleZenMode(false)">Нажми в любом месте или Esc, чтобы вернуться</button>
   </div>
 

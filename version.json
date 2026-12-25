@@ -1,7 +1,7 @@
 {
-  "version": "6.4.11",
+  "version": "6.4.12",
   "min_shell_version": "6.4.8",
-  "notes": "Дзен-режим (только обои) с отскакивающей DVD-ватермаркой REELPULSE",
+  "notes": "Премиальная орбитальная DVD-заставка REELPULSE (шлейф, взрыв в углу, часы, чистые обои)",
   "exe_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe",
   "patch_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/patch.json",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",

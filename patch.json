@@ -1,12 +1,12 @@
 {
-  "version": "6.4.11",
+  "version": "6.4.12",
   "min_shell_version": "6.4.8",
-  "notes": "Дзен-режим (только обои) с отскакивающей DVD-ватермаркой REELPULSE",
+  "notes": "Премиальная орбитальная DVD-заставка REELPULSE (шлейф, взрыв в углу, часы, чистые обои)",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "04539e1d29e0e8f59f4322486f3dd9a2e68499de863bc6a42b40fd697804b955",
-      "size": 109236,
+      "sha256": "3bd465db5b3497eaf5ea6b6e8d5ac110c58a7f70a428686db30aa4fa1f36cf24",
+      "size": 111551,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "2277b32628a39ebc6cac91839c64072d95ec90936874e0e0d05dc95ff9b9a44f",
-      "size": 73821,
+      "sha256": "a6d5d71f0eb6eaa4fed27caa38642c8b0da55d7172e314440133b2142f75d17e",
+      "size": 74228,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "98509d3d2c736b66b46fbeb7083c4c8694fd7974a5b603732ea36aec54755b79",
-      "size": 68905,
+      "sha256": "a7a83451cf2682ed24c323a01f7efde7ecd207fd6ecc30428e778c89727b9c7f",
+      "size": 70627,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {

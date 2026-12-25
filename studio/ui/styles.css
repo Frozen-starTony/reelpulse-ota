@@ -2376,17 +2376,19 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
 .hotkey-line .link-btn:hover { color: #fff; }
 .ns-row.ns-prof .ns-v { font-size: 11px; max-width: 108px; }
 
-/* ── Zen Wallpaper-Only Mode + Classic Bouncing DVD REELPULSE Watermark ── */
+/* ── Zen Wallpaper-Only Mode + Premium Orbital DVD REELPULSE Screensaver ── */
 body.zen-mode .workspace,
 body.zen-mode .titlebar,
-body.zen-mode .ota-pill {
+body.zen-mode .ota-pill,
+body.zen-mode .stage::before {
   opacity: 0;
   pointer-events: none;
   transform: scale(0.985);
 }
 .workspace,
-.titlebar {
-  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+.titlebar,
+.stage::before {
+  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
 }
 .zen-overlay {
   position: fixed;
@@ -2396,68 +2398,143 @@ body.zen-mode .ota-pill {
   pointer-events: none;
   cursor: pointer;
   overflow: hidden;
-  transition: opacity 280ms var(--ease-out);
+  transition: opacity 340ms var(--ease-out);
 }
 body.zen-mode .zen-overlay {
   opacity: 1;
   pointer-events: auto;
+}
+.zen-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 48%, rgba(3, 3, 6, 0.56) 100%);
+}
+.zen-trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.zen-ghost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 26px;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  filter: blur(2px);
+  will-change: transform, opacity;
 }
 .zen-dvd {
   position: absolute;
   top: 0;
   left: 0;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 9px;
-  padding: 8px 15px 8px 10px;
-  border-radius: 99px;
-  background: rgba(8, 8, 12, 0.36);
-  backdrop-filter: blur(10px);
-  border: 1.5px solid currentColor;
   color: #f4f4f6;
-  box-shadow: 0 0 22px currentColor;
   user-select: none;
   will-change: transform;
-  opacity: 0.9;
-  transition: color 220ms ease, box-shadow 220ms ease;
+  filter: drop-shadow(0 0 12px currentColor) drop-shadow(0 4px 20px rgba(0, 0, 0, 0.65));
+  transition: color 360ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.zen-dvd-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 .zen-dvd-logo {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
   object-fit: cover;
-  filter: drop-shadow(0 0 6px currentColor);
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.55);
 }
 .zen-dvd-text {
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: 0.16em;
+  font-size: 26px;
+  font-weight: 850;
+  font-style: italic;
+  letter-spacing: 0.14em;
   line-height: 1;
-  text-shadow: 0 0 12px currentColor;
+  color: currentColor;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
 }
-.zen-dvd.corner-hit {
-  animation: dvdCornerFlash 650ms ease;
+.zen-dvd-arc {
+  width: 108%;
+  height: 11px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border-top: 2.5px solid currentColor;
+  opacity: 0.88;
+  transform: scaleY(0.75);
 }
-@keyframes dvdCornerFlash {
-  0% { filter: brightness(1); }
-  35% { filter: brightness(1.9); }
-  100% { filter: brightness(1); }
+.zen-dvd-sub {
+  margin-top: -6px;
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-indent: 0.42em;
+  color: currentColor;
+  opacity: 0.82;
+}
+.zen-dvd.wall-hit .zen-dvd-text {
+  animation: dvdBouncePop 260ms var(--ease-out);
+}
+@keyframes dvdBouncePop {
+  0% { transform: scale(1, 1); }
+  45% { transform: scale(1.06, 0.94); }
+  100% { transform: scale(1, 1); }
+}
+.zen-ripple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.2);
+}
+.zen-ripple.burst {
+  animation: dvdCornerBurst 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dvdCornerBurst {
+  0% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.2); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(12); }
+}
+.zen-clock {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.56);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.72);
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
 }
 .zen-exit-hint {
   position: absolute;
   left: 50%;
   bottom: 18px;
   transform: translateX(-50%);
-  padding: 6px 14px;
+  padding: 6px 15px;
   border-radius: 99px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(8, 8, 12, 0.56);
-  backdrop-filter: blur(12px);
-  color: rgba(244, 244, 246, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(8, 8, 12, 0.58);
+  backdrop-filter: blur(14px);
+  color: rgba(244, 244, 246, 0.80);
   font-family: inherit;
   font-size: 11px;
   cursor: pointer;
-  opacity: 0.0;
-  transition: opacity 220ms ease;
+  opacity: 0;
+  transition: opacity 240ms ease;
 }
 .zen-overlay:hover .zen-exit-hint { opacity: 1; }
