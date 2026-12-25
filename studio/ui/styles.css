@@ -568,10 +568,22 @@ html, body {
   position: relative;
   overflow: hidden;
 }
+/* Soft editorial scrim: keeps text razor-sharp over ANY bright anime/GIF wallpaper while letting the right side shine */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(96deg, rgba(6, 6, 9, 0.76) 0%, rgba(6, 6, 9, 0.50) 44%, rgba(6, 6, 9, 0.14) 76%, rgba(6, 6, 9, 0.04) 100%),
+    linear-gradient(180deg, rgba(6, 6, 9, 0.22) 0%, rgba(6, 6, 9, 0.00) 26%, rgba(6, 6, 9, 0.00) 76%, rgba(6, 6, 9, 0.42) 100%);
+}
 
 .view {
   position: absolute;
   inset: 0;
+  z-index: 1;
   padding: 26px 34px 24px;
   overflow-y: auto;
   opacity: 0;
@@ -609,19 +621,24 @@ html, body {
 .meta-chip {
   font-family: var(--mono);
   font-size: 10.5px;
-  color: #e4e4e7;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border);
+  color: #f4f4f6;
+  padding: 2.5px 8px;
+  border-radius: 6px;
+  background: rgba(10, 10, 14, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
 }
 .meta-sep {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: var(--muted-dim);
+  background: rgba(244, 244, 246, 0.42);
 }
-.meta-text { letter-spacing: 0.01em; }
+.meta-text {
+  letter-spacing: 0.015em;
+  color: rgba(244, 244, 246, 0.78);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.72);
+}
 
 .hero-title {
   font-size: 40px;
@@ -630,14 +647,16 @@ html, body {
   line-height: 1.02;
   margin: 0;
   color: #fff;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.52);
 }
 
 .hero-sub {
   margin: 12px 0 26px;
   font-size: 13px;
-  color: var(--muted);
+  color: rgba(244, 244, 246, 0.80);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
   line-height: 1.55;
-  max-width: 360px;
+  max-width: 368px;
 }
 
 .hero-cta-row {
@@ -678,12 +697,13 @@ html, body {
 
 .btn-ghost {
   height: 42px;
-  padding: 0 14px;
+  padding: 0 15px;
   border-radius: 7px;
-  border: 1px solid var(--border-strong);
-  background: rgba(10, 10, 12, 0.68);
-  backdrop-filter: blur(12px);
-  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(10, 10, 14, 0.70);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #f4f4f6;
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
@@ -695,7 +715,7 @@ html, body {
 }
 .btn-ghost:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.34); }
+  .btn-ghost:hover { background: rgba(24, 24, 30, 0.84); border-color: rgba(255, 255, 255, 0.38); }
 }
 
 /* Subtle live string indicator bar */
@@ -706,10 +726,11 @@ html, body {
   align-items: center;
   gap: 10px;
   padding: 7px 12px;
-  border-radius: 7px;
-  background: rgba(10, 10, 12, 0.62);
-  border: 1px solid var(--border-hairline);
-  backdrop-filter: blur(12px);
+  border-radius: 8px;
+  background: rgba(10, 10, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
 }
 .wave-line {
   flex: 1;
@@ -1697,18 +1718,29 @@ body[data-radius] .btn, body[data-radius] .btn-hero, body[data-radius] .btn-ghos
 
 /* Titlebar Doctor pill & Pin/Mini buttons */
 .win-pill-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 24px !important;
   width: auto !important;
-  padding: 0 9px !important;
-  gap: 5px;
+  padding: 0 10px !important;
+  margin-right: 4px;
+  gap: 6px;
   font-size: 10.5px;
   font-weight: 600;
-  color: var(--muted);
+  line-height: 1;
+  white-space: nowrap;
+  color: rgba(244, 244, 246, 0.82);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 99px;
 }
-.win-pill-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.win-pill-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.24); }
 .doc-dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; flex-shrink: 0; }
 .doc-dot.warn { background: #fbbf24; }
 .doc-dot.error { background: #f87171; }
+.doc-lbl { line-height: 1; }
 .win-btn.active { color: #fff !important; background: rgba(255, 255, 255, 0.14); }
 
 /* Mini compact mode */
@@ -2024,16 +2056,16 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.08) 0%, rgba(5, 5, 7, 0.25) 42%, rgba(4, 4, 6, 0.96) 100%),
+    radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.10) 0%, rgba(5, 5, 7, 0.18) 46%, rgba(4, 4, 6, 0.78) 100%),
     url("guitar_bg.jpg") center / cover no-repeat;
-  filter: blur(26px) saturate(0.95) brightness(0.42);
+  filter: blur(18px) saturate(1.05) brightness(0.68);
   transform: scale(1.06);
   transition: opacity 340ms var(--ease-out);
 }
 .lic-backdrop.locked {
   z-index: 115;
-  backdrop-filter: blur(42px) saturate(0.9);
-  background: rgba(3, 3, 5, 0.92);
+  backdrop-filter: blur(36px) saturate(0.95);
+  background: rgba(3, 3, 5, 0.62);
 }
 .lic-backdrop.locked .lic-lock-bg {
   opacity: 1;
@@ -2223,6 +2255,9 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
   align-items: center;
   margin-top: 18px !important;
 }
+.lic-actions .row-gap {
+  margin-left: auto;
+}
 .lic-submit-btn {
   padding: 8px 18px !important;
   border-radius: 10px !important;
@@ -2259,3 +2294,21 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
   background: rgba(255, 255, 255, 0.09);
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
+
+/* Home footer hotkey strip & tabular-nums polish */
+.stat-v, .combo-num, .lic-timer-pill { font-variant-numeric: tabular-nums; }
+.stats-card, .quick-card {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+}
+.hotkey-line {
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(10, 10, 14, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+}
+.hotkey-line .hk-group { color: rgba(244, 244, 246, 0.78); }
+.hotkey-line .link-btn { color: rgba(244, 244, 246, 0.86); }
+.hotkey-line .link-btn:hover { color: #fff; }
+.ns-row.ns-prof .ns-v { font-size: 11px; max-width: 108px; }
