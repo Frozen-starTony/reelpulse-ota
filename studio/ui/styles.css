@@ -24,6 +24,13 @@
 * { box-sizing: border-box; user-select: none; }
 input, textarea, select { user-select: text; }
 
+/* Unified sleek dark scrollbars (no jarring white Windows bars in modals/lists) */
+*::-webkit-scrollbar { width: 5px; height: 5px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.16); border-radius: 99px; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.28); }
+*::-webkit-scrollbar-corner { background: transparent; }
+
 /* Delta OTA Pill */
 .ota-pill {
   position: fixed;
@@ -1962,7 +1969,7 @@ body.mini-mode .ver-tag, body.mini-mode .doc-lbl { display: none !important; }
 
 /* Doctor, Backups, Wizard modals */
 .modal-wide { width: 520px; }
-.doc-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; padding-right: 2px; }
+.doc-list { display: flex; flex-direction: column; gap: 6px; max-height: 320px; overflow-y: auto; padding-right: 6px; }
 .doc-item {
   display: flex;
   align-items: center;

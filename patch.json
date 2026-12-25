@@ -1,12 +1,12 @@
 {
-  "version": "6.4.18",
+  "version": "6.4.19",
   "min_shell_version": "6.4.8",
-  "notes": "Убраны все личные упоминания из интерфейса, трея, вебхуков и заставки",
+  "notes": "Тёмные скроллбары по всему приложению, фикс статуса OCR (Beta) в Докторе",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "16c165a63af54c8908cc76423b583587fffb9d80d08b4831061ba56e18716946",
-      "size": 114149,
+      "sha256": "210f28c55ca524018d4b63e60d8489461e4051cef45254d287a232d437fb432f",
+      "size": 114199,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,7 +20,7 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "54b645ce0f856f37d00737b05099516c1909785a29678f9757f452bd6dc132ed",
+      "sha256": "474de95f0272aa925ac00e1fde0b81f4e73dffb6a8227430507bbf4850d5e09f",
       "size": 76765,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "d25f1faeedf32b010da49f5cbd4a798ed6df10a43d9ed53daa9b73623ae0edce",
-      "size": 71960,
+      "sha256": "d96936f9aeaca556ce39534f27424db49a70f74315ae898f195fdc88b58ce57e",
+      "size": 72375,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {
@@ -65,8 +65,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/updater.pyc"
     },
     "hot/diagnostics.pyc": {
-      "sha256": "ec883a2c6bef6583edc53a2d6aeb2f43caf2058ec16a983ca30efd34adcb0553",
-      "size": 21338,
+      "sha256": "1263166a75ac3ed5067661d12ba36d0b4db1942b93949f685bf4a3df93cb0f76",
+      "size": 21320,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/diagnostics.pyc"
     },
     "hot/color_picker.pyc": {

@@ -2642,6 +2642,7 @@ function doctorFix(act) {
   closeOverlay("doctorBackdrop");
   if (act === "arm" || act === "reload") cmdEngine(act);
   else if (act === "tab_profiles") switchTab("profiles");
+  else if (act === "tab_beta") switchTab("beta");
   else if (act === "tab_catches") switchTab("catches");
   else if (act === "zone") { switchTab("catches"); openChatZoneSelector(); }
   else if (act === "update") applyStudioUpdate();

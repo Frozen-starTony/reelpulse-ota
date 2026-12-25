@@ -1,7 +1,7 @@
 {
-  "version": "6.4.18",
+  "version": "6.4.19",
   "min_shell_version": "6.4.8",
-  "notes": "Убраны все личные упоминания из интерфейса, трея, вебхуков и заставки",
+  "notes": "Тёмные скроллбары по всему приложению, фикс статуса OCR (Beta) в Докторе",
   "exe_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe",
   "patch_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/patch.json",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
