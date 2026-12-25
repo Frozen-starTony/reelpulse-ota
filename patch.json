@@ -1,12 +1,12 @@
 {
-  "version": "6.4.5",
-  "min_shell_version": "6.4.0",
-  "notes": "Оптимизация под разные ПК и ноуты (DPI v2, GetClientRect, Eco/60 FPS, OCR), закрытый CDN-OTA",
-  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.5/ReelPulse.exe",
+  "version": "6.4.6",
+  "min_shell_version": "6.4.6",
+  "notes": "Новое окно активации ключа и привязки HWID прямо в Studio, оптимизация под разные ПК и ноуты",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.6/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "59a3f995fbbb7d6dc1425e249892ae132e353590e50138d0ebcf2273fce84d6c",
-      "size": 94430,
+      "sha256": "411bfc70f95b527391326faeed3d2a1ec7d55d83137679c3725f23f0f34fb5ee",
+      "size": 100087,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "ce5af0694650bda2647c90e282b78a60f57acb92291a558edb9b859f39d4e1aa",
-      "size": 68815,
+      "sha256": "d6005c759b073e54f05c25c1dde49472496b5389f0364b344383c9be86260b3b",
+      "size": 71576,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "c063dbecf2b7ffe893b70f43e600d3a091183896389dd12117591966d382b0e0",
-      "size": 55017,
+      "sha256": "7ef075794a2239c76ad8d38efe2bec2a26196f99c8c66aa4e7a2d30b9fe499f9",
+      "size": 59080,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {

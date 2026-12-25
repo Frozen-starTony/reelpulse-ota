@@ -685,6 +685,10 @@ setTimeout(() => { if (!splashClosed) dismissSplash(); }, 6500);
 function handleStartStop() {
   if (window.GuitarFX) window.GuitarFX.strum(10, 34);
   if (!API) return;
+  if (liveState.engine_alive && !liveState.licensed) {
+    openLicenseModal();
+    return;
+  }
   if (liveState.running) {
     API.send_cmd("stop");
     toast("Остановлено");
@@ -692,6 +696,138 @@ function handleStartStop() {
     API.send_cmd("start");
     toast("Запуск в Roblox…");
   }
+}
+
+// ── License Key & HWID Modal ─────────────────────────────────────────────────
+function formatLicenseKeyInput(el) {
+  if (!el) return;
+  const raw = String(el.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  let formatted = "";
+  if (raw.startsWith("FISCH")) {
+    const rest = raw.slice(5, 17);
+    const groups = rest.match(/.{1,4}/g) || [];
+    formatted = "FISCH" + (groups.length ? "-" + groups.join("-") : "");
+  } else {
+    const groups = raw.slice(0, 20).match(/.{1,4}/g) || [];
+    formatted = groups.join("-");
+  }
+  if (el.value !== formatted) el.value = formatted;
+}
+
+async function openLicenseModal() {
+  const bd = document.getElementById("licenseBackdrop");
+  if (!bd) return;
+  bd.classList.add("open");
+  bd.setAttribute("aria-hidden", "false");
+  const msg = document.getElementById("licMsg");
+  if (msg) { msg.className = "lic-msg"; msg.textContent = ""; }
+  await renderLicenseModal();
+  const inp = document.getElementById("licKeyInput");
+  if (inp) setTimeout(() => inp.focus(), 60);
+}
+
+async function renderLicenseModal() {
+  if (!API || !API.get_license_info) return;
+  const info = await API.get_license_info();
+  if (!info) return;
+  const inp = document.getElementById("licKeyInput");
+  const pill = document.getElementById("licStatusPill");
+  const icon = document.getElementById("licIconBox");
+  const bind = document.getElementById("licBindBadge");
+  const hwidEl = document.getElementById("licHwidFull");
+  const clrBtn = document.getElementById("licClearBtn");
+  const actBtn = document.getElementById("licActivateBtn");
+
+  if (info.hwid) currentHwid = info.hwid;
+  if (hwidEl) hwidEl.textContent = info.hwid || "Получаем от движка…";
+  if (inp && info.key && !inp.value) inp.value = info.key;
+  if (clrBtn) clrBtn.style.display = (info.key || info.verified_key) ? "inline-flex" : "none";
+
+  if (info.licensed) {
+    pill.className = "lic-status-pill ok";
+    pill.textContent = "Активирован";
+    icon.className = "lic-icon ok";
+    bind.className = "lic-bind-badge ok";
+    bind.textContent = "Привязан к этому ПК";
+    if (actBtn) actBtn.textContent = "Проверить";
+  } else if (info.verified_key && info.verified_hwid && info.hwid && !info.hwid_match) {
+    pill.className = "lic-status-pill bad";
+    pill.textContent = "Чужой HWID";
+    icon.className = "lic-icon bad";
+    bind.className = "lic-bind-badge bad";
+    bind.textContent = "Не совпадает";
+    if (actBtn) actBtn.textContent = "Активировать";
+  } else {
+    pill.className = "lic-status-pill bad";
+    pill.textContent = "Не активирован";
+    icon.className = "lic-icon bad";
+    bind.className = "lic-bind-badge";
+    bind.textContent = info.hwid ? "Готов к привязке" : "Ожидание движка";
+    if (actBtn) actBtn.textContent = "Активировать";
+  }
+}
+
+async function pasteLicenseKey() {
+  const inp = document.getElementById("licKeyInput");
+  if (!inp) return;
+  try {
+    const txt = await navigator.clipboard.readText();
+    if (!txt) return toast("Буфер обмена пуст");
+    inp.value = txt.trim();
+    formatLicenseKeyInput(inp);
+    inp.focus();
+  } catch (e) {
+    toast("Нажми Ctrl+V в поле ключа");
+    inp.focus();
+  }
+}
+
+async function submitLicenseKey() {
+  if (!API || !API.activate_license) return;
+  const inp = document.getElementById("licKeyInput");
+  const btn = document.getElementById("licActivateBtn");
+  const msg = document.getElementById("licMsg");
+  const key = (inp ? inp.value : "").trim();
+  if (!key) {
+    if (msg) { msg.className = "lic-msg err"; msg.textContent = "Введите лицензионный ключ"; }
+    if (inp) inp.focus();
+    return;
+  }
+  if (btn) { btn.disabled = true; btn.textContent = "Проверка…"; }
+  if (msg) { msg.className = "lic-msg"; msg.textContent = "Связываюсь с сервером лицензий…"; }
+  try {
+    const res = await API.activate_license(key);
+    if (res && res.ok) {
+      if (msg) { msg.className = "lic-msg ok"; msg.textContent = res.message || "Ключ активирован и привязан к этому ПК"; }
+      toast("Ключ активирован!");
+      await renderLicenseModal();
+      setTimeout(() => pollLive(), 600);
+    } else {
+      if (msg) { msg.className = "lic-msg err"; msg.textContent = (res && res.message) || "Ошибка активации"; }
+    }
+  } catch (e) {
+    if (msg) { msg.className = "lic-msg err"; msg.textContent = "Ошибка связи с сервером"; }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Активировать"; }
+  }
+}
+
+async function clearLicenseKey() {
+  if (!API || !API.clear_license) return;
+  const ok = await openModal({
+    title: "Сбросить локальный ключ?",
+    text: "Ключ будет удалён только с этого ПК. Привязка HWID на сервере сохраняется до сброса админом.",
+    okText: "Сбросить",
+    danger: true,
+  });
+  if (!ok) return;
+  await API.clear_license();
+  const inp = document.getElementById("licKeyInput");
+  if (inp) inp.value = "";
+  const msg = document.getElementById("licMsg");
+  if (msg) { msg.className = "lic-msg"; msg.textContent = "Локальный ключ очищен."; }
+  await renderLicenseModal();
+  setTimeout(() => pollLive(), 500);
 }
 
 function testCatchFX() {

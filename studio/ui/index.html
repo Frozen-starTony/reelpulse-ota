@@ -68,7 +68,7 @@
           <span class="brand-mark" style="display:none" aria-hidden="true"></span>
           <span>REELPULSE</span>
         </button>
-        <span class="ver-tag" id="verTag">v6.4.5</span>
+        <span class="ver-tag" id="verTag">v6.4.6</span>
         <span class="status-pill" id="livePill">
           <span class="dot"></span>
           <span id="liveText">ЗАПУСК</span>
@@ -138,7 +138,7 @@
             <span class="ns-k">Roblox</span>
             <span class="ns-v" id="robloxStat">—</span>
           </div>
-          <div class="ns-row">
+          <div class="ns-row ns-clickable" role="button" tabindex="0" title="Активация ключа и привязка HWID" onclick="openLicenseModal()">
             <span class="ns-dot" id="licDot"></span>
             <span class="ns-k">Ключ</span>
             <span class="ns-v" id="licStat">—</span>
@@ -979,6 +979,59 @@
       <div class="modal-actions">
         <button class="btn" onclick="openWizard(); closeOverlay('doctorBackdrop')">Мастер настройки</button>
         <button class="btn btn-primary" onclick="closeOverlay('doctorBackdrop')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- License & HWID Activation Modal -->
+  <div class="modal-backdrop" id="licenseBackdrop" aria-hidden="true">
+    <div class="modal lic-modal" role="dialog" aria-modal="true" aria-labelledby="licTitle">
+      <div class="lic-hero">
+        <div class="lic-icon" id="licIconBox" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        </div>
+        <div class="lic-hero-txt">
+          <h2 class="modal-title" id="licTitle" style="margin:0">Лицензия ReelPulse</h2>
+          <span class="lic-status-pill" id="licStatusPill">Проверка…</span>
+        </div>
+      </div>
+
+      <p class="modal-text" style="margin:10px 0 12px">Вставь свой лицензионный ключ — он автоматически привяжется к HWID этого ПК.</p>
+
+      <div class="lic-input-wrap">
+        <input
+          class="ctrl mono lic-input"
+          id="licKeyInput"
+          type="text"
+          placeholder="FISCH-XXXX-XXXX-XXXX"
+          autocomplete="off"
+          spellcheck="false"
+          maxlength="24"
+          oninput="formatLicenseKeyInput(this)"
+          onkeydown="if(event.key==='Enter'){event.preventDefault();submitLicenseKey();}"
+        />
+        <button type="button" class="btn btn-sm lic-paste-btn" onclick="pasteLicenseKey()">Вставить</button>
+      </div>
+
+      <div class="lic-msg" id="licMsg" aria-live="polite"></div>
+
+      <div class="lic-hwid-card">
+        <div class="lic-hwid-top">
+          <span class="lic-hwid-lbl">HWID этого ПК</span>
+          <span class="lic-bind-badge" id="licBindBadge">Ожидание</span>
+        </div>
+        <div class="lic-hwid-row">
+          <code class="lic-hwid-val" id="licHwidFull">—</code>
+          <button type="button" class="btn btn-xs" onclick="copyHwid()">Копировать</button>
+        </div>
+      </div>
+
+      <div class="modal-actions lic-actions">
+        <button type="button" class="link-btn danger-link" id="licClearBtn" onclick="clearLicenseKey()" style="display:none">Сбросить ключ</button>
+        <div class="row-gap">
+          <button type="button" class="btn" onclick="closeOverlay('licenseBackdrop')">Закрыть</button>
+          <button type="button" class="btn btn-primary" id="licActivateBtn" onclick="submitLicenseKey()">Активировать</button>
+        </div>
       </div>
     </div>
   </div>

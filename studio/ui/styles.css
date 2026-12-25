@@ -1948,3 +1948,164 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
   background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left;
 }
+
+/* ── License Key & HWID Modal ── */
+.ns-clickable {
+  cursor: pointer;
+  border-radius: 7px;
+  padding: 3px 5px;
+  margin: -3px -5px;
+  transition: background 140ms var(--ease-out);
+}
+.ns-clickable:hover { background: rgba(255, 255, 255, 0.06); }
+.ns-clickable:active { transform: scale(0.98); }
+
+.lic-modal {
+  width: min(440px, 92vw);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(165deg, rgba(18, 18, 22, 0.96), rgba(9, 9, 12, 0.98));
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.lic-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lic-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: color 180ms, background 180ms, border-color 180ms, box-shadow 180ms;
+}
+.lic-icon.ok {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.12);
+  border-color: rgba(34, 197, 94, 0.35);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.18);
+}
+.lic-icon.bad {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.12);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+.lic-hero-txt { display: flex; flex-direction: column; gap: 4px; }
+.lic-status-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 99px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.lic-status-pill.ok {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+}
+.lic-status-pill.bad {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.3);
+}
+.lic-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.lic-input {
+  width: 100%;
+  padding: 11px 88px 11px 13px !important;
+  font-size: 14px !important;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  transition: border-color 140ms, box-shadow 140ms;
+}
+.lic-input:focus {
+  border-color: rgba(255, 255, 255, 0.42) !important;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+  outline: none;
+}
+.lic-paste-btn {
+  position: absolute;
+  right: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.lic-paste-btn:hover { background: rgba(255, 255, 255, 0.15); }
+.lic-msg {
+  min-height: 18px;
+  margin-top: 8px;
+  font-size: 11.5px;
+  color: var(--muted);
+  transition: color 140ms;
+}
+.lic-msg.ok { color: #4ade80; }
+.lic-msg.err { color: var(--danger); }
+.lic-hwid-card {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.lic-hwid-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lic-hwid-lbl { font-size: 11px; color: var(--muted); }
+.lic-bind-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1.5px 7px;
+  border-radius: 99px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+}
+.lic-bind-badge.ok {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.28);
+}
+.lic-bind-badge.bad {
+  color: var(--danger);
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.28);
+}
+.lic-hwid-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lic-hwid-val {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lic-actions {
+  justify-content: space-between !important;
+  align-items: center;
+}
+.danger-link { color: var(--danger) !important; opacity: 0.85; }
+.danger-link:hover { opacity: 1; }
