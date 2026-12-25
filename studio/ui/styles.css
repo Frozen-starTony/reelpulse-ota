@@ -2383,6 +2383,33 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
 .hotkey-line .link-btn:hover { color: #fff; }
 .ns-row.ns-prof .ns-v { font-size: 11px; max-width: 108px; }
 
+/* BETA badge for experimental OCR chat tracker */
+.nav-beta-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.beta-chip {
+  font-style: normal;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  line-height: 1.3;
+  vertical-align: middle;
+}
+.beta-chip-lg {
+  font-size: 10px;
+  padding: 2px 7px;
+  margin-left: 6px;
+}
+body.sidebar-collapsed .beta-chip { display: none; }
+
 /* ── Zen Wallpaper-Only Mode + Premium Orbital DVD REELPULSE Screensaver ── */
 body.zen-mode .workspace,
 body.zen-mode .titlebar,

@@ -1,7 +1,7 @@
 {
-  "version": "6.4.14",
+  "version": "6.4.15",
   "min_shell_version": "6.4.8",
-  "notes": "Фикс старой рыбы в счётчике, стабильный расчёт рыб/час (не падает на паузе), фикс regex an/a",
+  "notes": "OCR-трекер чата убран в низ меню с пометкой BETA и выключен по умолчанию",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "d33fa55ad646c3c8b6f2dd20ddd26a7cf9c0c427ed9624cbee6fba626c9ba108",
-      "size": 74228,
+      "sha256": "27da3fdc8b0e8894653b83a7cb9d173ea1aaa2de62878669f7142a13c8e7758d",
+      "size": 74375,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "00bdd78c8e7d68715423022a4dc7c1543ff3564036181cbf81421c9b6bc67e71",
-      "size": 70788,
+      "sha256": "9a6f288c69ef6dd8bb4f379eef4e143c1f5bad70bdee9e398fa2ada9ca788700",
+      "size": 71370,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {
@@ -45,7 +45,7 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/minigame_bar.pyc"
     },
     "hot/chat_tracker.pyc": {
-      "sha256": "1ee9ffcd28daae9bbbdd0a959c150803c3813e21d9557d738b6a9739bcadc5e4",
+      "sha256": "70c3bbb3100adc62c935e6fa118b4caa94627ced18354fa82b521f180895b248",
       "size": 58804,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/chat_tracker.pyc"
     },

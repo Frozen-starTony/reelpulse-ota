@@ -1,7 +1,7 @@
 {
-  "version": "6.4.14",
+  "version": "6.4.15",
   "min_shell_version": "6.4.8",
-  "notes": "Фикс старой рыбы в счётчике, стабильный расчёт рыб/час (не падает на паузе), фикс regex an/a",
+  "notes": "OCR-трекер чата убран в низ меню с пометкой BETA и выключен по умолчанию",
   "exe_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe",
   "patch_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/patch.json",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
