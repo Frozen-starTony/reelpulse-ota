@@ -573,6 +573,30 @@ async function resetTrackerStats() {
   }
 }
 
+// ── Collapsible Sidebar Drawer (animated icon rail) ──────────────────────────
+function toggleSidebar(forceState) {
+  const collapse = typeof forceState === "boolean"
+    ? forceState
+    : !document.body.classList.contains("sidebar-collapsed");
+  document.body.classList.toggle("sidebar-collapsed", collapse);
+  try { localStorage.setItem("rp_sidebar_collapsed", collapse ? "1" : "0"); } catch (e) {}
+  setTimeout(() => {
+    try {
+      const act = document.querySelector(".nav-item.active");
+      const ind = document.getElementById("navIndicator");
+      if (act && ind) {
+        ind.style.transform = `translateY(${act.offsetTop}px)`;
+        ind.style.height = `${act.offsetHeight}px`;
+      }
+    } catch (e) {}
+  }, 160);
+}
+try {
+  if (localStorage.getItem("rp_sidebar_collapsed") === "1") {
+    document.body.classList.add("sidebar-collapsed");
+  }
+} catch (e) {}
+
 // ── Actions ──────────────────────────────────────────────────────────────────
 function winAction(act) { if (API) API.window_action(act); }
 
