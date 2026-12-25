@@ -360,8 +360,9 @@ const RpSelect = (() => {
 
 function switchTab(tab) {
   RpSelect.close();
+  const navKey = tab === "catches" ? "beta" : tab;
   document.querySelectorAll(".nav-item[data-tab]").forEach((b) => {
-    b.classList.toggle("active", b.dataset.tab === tab);
+    b.classList.toggle("active", b.dataset.tab === navKey);
   });
   document.querySelectorAll(".view").forEach((v) => {
     v.classList.toggle("active", v.id === `view-${tab}`);

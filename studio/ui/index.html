@@ -71,7 +71,7 @@
           <span class="brand-mark" style="display:none" aria-hidden="true"></span>
           <span>REELPULSE</span>
         </button>
-        <span class="ver-tag" id="verTag">v6.4.15</span>
+        <span class="ver-tag" id="verTag">v6.4.16</span>
         <span class="status-pill" id="livePill">
           <span class="dot"></span>
           <span id="liveText">ЗАПУСК</span>
@@ -129,9 +129,9 @@
 
         <div class="rail-spacer"></div>
 
-        <button class="nav-item nav-utility" data-tab="catches" title="Улов (Beta)" onclick="switchTab('catches')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          <span class="nav-beta-lbl">Улов <em class="beta-chip">BETA</em></span>
+        <button class="nav-item nav-utility" data-tab="beta" title="Beta — экспериментальные функции" onclick="switchTab('beta')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/></svg>
+          <span class="nav-beta-lbl">Beta <em class="beta-chip">LAB</em></span>
         </button>
         <button class="nav-item nav-utility" title="Мастер" onclick="openWizard()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -233,22 +233,6 @@
                 <div class="select-wrap">
                   <select class="ctrl" id="quickProfile" onchange="changeActiveProfile(this.value)"></select>
                 </div>
-                <div class="sp-row hide-mini">
-                  <label class="sp-toggle">
-                    <input type="checkbox" class="hidden-check" id="spEnabled" onchange="saveSmartPause()" />
-                    <span class="switch"></span>
-                    <span class="sp-lbl" id="spStatusLbl">Умная пауза</span>
-                  </label>
-                  <div class="select-wrap sp-sec-wrap">
-                    <select class="ctrl sp-sec" id="spIdleSec" onchange="saveSmartPause()">
-                      <option value="5">5 сек</option>
-                      <option value="10">10 сек</option>
-                      <option value="15" selected>15 сек</option>
-                      <option value="30">30 сек</option>
-                      <option value="60">60 сек</option>
-                    </select>
-                  </div>
-                </div>
               </div>
 
               <div class="hotkey-line hide-mini">
@@ -263,6 +247,59 @@
           </div>
         </section>
 
+        <!-- BETA (Experimental Lab) -->
+        <section class="view" id="view-beta">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Beta <span class="beta-chip beta-chip-lg">LAB</span></h1>
+              <p class="page-sub">Экспериментальные функции — могут работать нестабильно. Используйте на свой страх и риск.</p>
+            </div>
+          </div>
+
+          <div class="beta-warning">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <div>
+              <b>Внимание: экспериментальный раздел</b>
+              <span>Функции ниже находятся в разработке и могут работать некорректно на отдельных ПК, разрешениях или версиях Roblox. Используйте на свой страх и риск — основной движок ловли от них не зависит.</span>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top:14px">
+            <div class="card stack">
+              <div class="row-between">
+                <span class="card-title" style="margin:0">Умная пауза <em class="beta-chip">BETA</em></span>
+              </div>
+              <p class="page-sub" style="margin:0">Автоматически ставит макрос на паузу, если переключиться из Roblox, и возвращает обратно после простоя мыши/клавиатуры.</p>
+              <div class="sp-row" style="margin-top:6px">
+                <label class="sp-toggle">
+                  <input type="checkbox" class="hidden-check" id="spEnabled" onchange="saveSmartPause()" />
+                  <span class="switch"></span>
+                  <span class="sp-lbl" id="spStatusLbl">Умная пауза</span>
+                </label>
+                <div class="select-wrap sp-sec-wrap">
+                  <select class="ctrl sp-sec" id="spIdleSec" onchange="saveSmartPause()">
+                    <option value="5">5 сек</option>
+                    <option value="10">10 сек</option>
+                    <option value="15" selected>15 сек</option>
+                    <option value="30">30 сек</option>
+                    <option value="60">60 сек</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="card stack">
+              <div class="row-between">
+                <span class="card-title" style="margin:0">OCR-счётчик чата <em class="beta-chip">BETA</em></span>
+              </div>
+              <p class="page-sub" style="margin:0">Экспериментальное распознавание улова и редкостей из чата Roblox через Windows WinRT OCR. Может пропускать сообщения.</p>
+              <div class="row-gap" style="margin-top:6px">
+                <button class="btn btn-primary" onclick="switchTab('catches')">Открыть трекер улова</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- CATCHES -->
         <section class="view" id="view-catches">
           <div class="page-head">
@@ -271,6 +308,7 @@
               <p class="page-sub">Экспериментальный WinRT OCR по чату Roblox — пока в бете и по умолчанию выключен</p>
             </div>
             <div class="head-actions">
+              <button class="btn" onclick="switchTab('beta')">← В Beta</button>
               <button class="btn btn-primary" onclick="openChatZoneSelector()">Зона чата</button>
               <button class="btn" onclick="testChatScan()">Тест</button>
               <button class="btn btn-danger" onclick="resetTrackerStats()">Сбросить</button>

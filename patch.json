@@ -1,12 +1,12 @@
 {
-  "version": "6.4.15",
+  "version": "6.4.16",
   "min_shell_version": "6.4.8",
-  "notes": "OCR-трекер чата убран в низ меню с пометкой BETA и выключен по умолчанию",
+  "notes": "Отдельный раздел Beta (LAB): перенесены Умная пауза и OCR-счётчик чата с предупреждением",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "e45fbda7c24b8a6c8c2fcee60415f287c6d0f598077bab7bafdd12978d255a7a",
-      "size": 114095,
+      "sha256": "16c165a63af54c8908cc76423b583587fffb9d80d08b4831061ba56e18716946",
+      "size": 114149,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "27da3fdc8b0e8894653b83a7cb9d173ea1aaa2de62878669f7142a13c8e7758d",
-      "size": 74375,
+      "sha256": "f048b8bda92de67f3a3a9c2b09fc222744dd404ce3de5a4cc1ac833375037cab",
+      "size": 77160,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "9a6f288c69ef6dd8bb4f379eef4e143c1f5bad70bdee9e398fa2ada9ca788700",
-      "size": 71370,
+      "sha256": "d25f1faeedf32b010da49f5cbd4a798ed6df10a43d9ed53daa9b73623ae0edce",
+      "size": 71960,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {
