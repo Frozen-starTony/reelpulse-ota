@@ -573,6 +573,79 @@ async function resetTrackerStats() {
   }
 }
 
+// ── Zen Wallpaper-Only Mode + Bouncing DVD-Style REELPULSE Watermark ─────────
+const _DVD_COLORS = ["#f4f4f6", "#60a5fa", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#38bdf8", "#fb7185"];
+let _zenRaf = 0;
+let _dvdState = { x: 80, y: 80, vx: 112, vy: 86, ci: 0, lastTs: 0 };
+
+function _dvdStep(ts) {
+  if (!document.body.classList.contains("zen-mode")) {
+    _zenRaf = 0;
+    return;
+  }
+  const el = document.getElementById("zenDvd");
+  const host = document.getElementById("zenOverlay");
+  if (!el || !host) { _zenRaf = 0; return; }
+  if (!_dvdState.lastTs) _dvdState.lastTs = ts;
+  const dt = Math.min(0.05, Math.max(0.001, (ts - _dvdState.lastTs) / 1000));
+  _dvdState.lastTs = ts;
+
+  const maxX = Math.max(0, host.clientWidth - el.offsetWidth);
+  const maxY = Math.max(0, host.clientHeight - el.offsetHeight);
+  let nx = _dvdState.x + _dvdState.vx * dt;
+  let ny = _dvdState.y + _dvdState.vy * dt;
+  let hitX = false;
+  let hitY = false;
+
+  if (nx <= 0) { nx = 0; _dvdState.vx = Math.abs(_dvdState.vx); hitX = true; }
+  else if (nx >= maxX) { nx = maxX; _dvdState.vx = -Math.abs(_dvdState.vx); hitX = true; }
+  if (ny <= 0) { ny = 0; _dvdState.vy = Math.abs(_dvdState.vy); hitY = true; }
+  else if (ny >= maxY) { ny = maxY; _dvdState.vy = -Math.abs(_dvdState.vy); hitY = true; }
+
+  _dvdState.x = nx;
+  _dvdState.y = ny;
+
+  if (hitX || hitY) {
+    _dvdState.ci = (_dvdState.ci + 1) % _DVD_COLORS.length;
+    el.style.color = _DVD_COLORS[_dvdState.ci];
+    if (hitX && hitY) {
+      el.classList.remove("corner-hit");
+      void el.offsetWidth;
+      el.classList.add("corner-hit");
+    }
+  }
+  el.style.transform = `translate3d(${nx.toFixed(1)}px, ${ny.toFixed(1)}px, 0)`;
+  _zenRaf = requestAnimationFrame(_dvdStep);
+}
+
+function toggleZenMode(forceState) {
+  const on = typeof forceState === "boolean"
+    ? forceState
+    : !document.body.classList.contains("zen-mode");
+  document.body.classList.toggle("zen-mode", on);
+  const btn = document.getElementById("zenBtn");
+  if (btn) btn.classList.toggle("active", on);
+  const ov = document.getElementById("zenOverlay");
+  if (ov) ov.setAttribute("aria-hidden", on ? "false" : "true");
+  if (on) {
+    const el = document.getElementById("zenDvd");
+    if (el) {
+      el.style.color = _DVD_COLORS[_dvdState.ci];
+      _dvdState.lastTs = 0;
+    }
+    if (!_zenRaf) _zenRaf = requestAnimationFrame(_dvdStep);
+  } else if (_zenRaf) {
+    cancelAnimationFrame(_zenRaf);
+    _zenRaf = 0;
+  }
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && document.body.classList.contains("zen-mode")) {
+    toggleZenMode(false);
+  }
+});
+
 // ── Collapsible Sidebar Drawer (animated icon rail) ──────────────────────────
 function toggleSidebar(forceState) {
   const collapse = typeof forceState === "boolean"
