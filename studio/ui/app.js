@@ -1576,10 +1576,10 @@ async function pollLive() {
       document.getElementById("hwidShort").textContent = short;
     }
 
-    const useChat = Boolean(st.chat_enabled);
+    const useChat = Boolean(st.chat_enabled && Number(st.chat_total || 0) > 0);
     const catches = useChat ? Number(st.chat_total || 0) : Number(st.catches || 0);
     const cLbl = document.getElementById("catchLabel");
-    if (cLbl) cLbl.textContent = useChat ? (st.chat_nick ? "Улов · чат" : "Улов · чат*") : "Улов";
+    if (cLbl) cLbl.textContent = useChat ? "Улов · чат" : (st.chat_enabled ? "Улов · авто" : "Улов");
     const comboEl = document.getElementById("comboNum");
     comboEl.textContent = String(catches);
     if (lastCatches >= 0 && catches > lastCatches) {

@@ -1,12 +1,12 @@
 {
-  "version": "6.4.13",
+  "version": "6.4.14",
   "min_shell_version": "6.4.8",
-  "notes": "Фикс багов модалок/тутора, компактная плашка ГОТОВ, живой таймер Осталось внутри окна ключа, Escape/клик вне окна",
+  "notes": "Фикс старой рыбы в счётчике, стабильный расчёт рыб/час (не падает на паузе), фикс regex an/a",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "88ec7f8470e6732756ccf185689008da6b0bc8480cf6a2ee349feae10104ab4f",
-      "size": 114057,
+      "sha256": "e45fbda7c24b8a6c8c2fcee60415f287c6d0f598077bab7bafdd12978d255a7a",
+      "size": 114095,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,7 +20,7 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "8cbcb169f2b2febe32e3ce78e495243504ae1e15ff4fc71a0d65be7f23cf36ac",
+      "sha256": "d33fa55ad646c3c8b6f2dd20ddd26a7cf9c0c427ed9624cbee6fba626c9ba108",
       "size": 74228,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
@@ -45,8 +45,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/minigame_bar.pyc"
     },
     "hot/chat_tracker.pyc": {
-      "sha256": "d5d18255659194a09ac92b85ac90badd385a3ee4c988f9108e86e366cf539f11",
-      "size": 57128,
+      "sha256": "1ee9ffcd28daae9bbbdd0a959c150803c3813e21d9557d738b6a9739bcadc5e4",
+      "size": 58804,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/chat_tracker.pyc"
     },
     "hot/chat_zone.pyc": {
