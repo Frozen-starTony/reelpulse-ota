@@ -341,12 +341,14 @@ html, body {
 .status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 9px;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7.5px;
   border-radius: 999px;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.07em;
+  letter-spacing: 0.06em;
+  line-height: 1;
   text-transform: uppercase;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
@@ -355,8 +357,8 @@ html, body {
 }
 
 .status-pill .dot {
-  width: 5.5px;
-  height: 5.5px;
+  width: 4.5px;
+  height: 4.5px;
   border-radius: 50%;
   background: var(--muted-dim);
   transition: background-color 180ms var(--ease-out), box-shadow 220ms var(--ease-out);
@@ -2215,6 +2217,11 @@ code { font-family: var(--mono); font-size: 10.5px; color: #e4e4e7; background: 
   color: #4ade80;
   background: rgba(34, 197, 94, 0.12);
   border-color: rgba(74, 222, 128, 0.34);
+}
+.lic-status-pill.warn {
+  color: #fbbf24;
+  background: rgba(251, 191, 36, 0.12);
+  border-color: rgba(251, 191, 36, 0.36);
 }
 .lic-status-pill.bad {
   color: #fca5a5;

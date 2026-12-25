@@ -913,15 +913,27 @@ function updateLicenseTimer() {
   }
   txt.textContent = fmtRemaining(left);
   // Color thresholds: > 30 min green, 15–30 min yellow, <= 15 min red pulsing
+  let tone = "green";
   if (left > 1800) {
-    pill.className = "lic-timer-pill green";
+    tone = "green";
   } else if (left > 900) {
-    pill.className = "lic-timer-pill yellow";
+    tone = "yellow";
   } else {
-    pill.className = "lic-timer-pill red";
+    tone = "red";
   }
+  pill.className = `lic-timer-pill ${tone}`;
   const dt = new Date(licenseExpiresAt * 1000);
   pill.title = `Лицензия истекает: ${dt.toLocaleString("ru-RU")}`;
+
+  // Also keep the pill & subtitle inside the open License Modal ticking live every second
+  const licBd = document.getElementById("licenseBackdrop");
+  if (licBd && licBd.classList.contains("open")) {
+    const mp = document.getElementById("licStatusPill");
+    if (mp) {
+      mp.textContent = `Осталось ${fmtRemaining(left)}`;
+      mp.className = `lic-status-pill ${tone === "green" ? "ok" : (tone === "yellow" ? "warn" : "bad")}`;
+    }
+  }
 }
 
 if (!_licTimerInterval) {
@@ -981,13 +993,19 @@ async function renderLicenseModal() {
   if (clrBtn) clrBtn.style.display = (info.key || info.verified_key) ? "inline-flex" : "none";
 
   if (info.licensed) {
-    pill.className = "lic-status-pill ok";
-    pill.textContent = licenseExpiresAt ? `До ${fmtRemaining(licenseExpiresAt - Date.now() / 1000)}` : "Навсегда";
+    const leftNow = licenseExpiresAt ? Math.max(0, licenseExpiresAt - Date.now() / 1000) : null;
+    const tone = leftNow === null ? "ok" : (leftNow > 1800 ? "ok" : (leftNow > 900 ? "warn" : "bad"));
+    pill.className = `lic-status-pill ${tone}`;
+    pill.textContent = leftNow !== null ? `Осталось ${fmtRemaining(leftNow)}` : "Навсегда";
     icon.className = "lic-icon ok";
     bind.className = "lic-bind-badge ok";
     bind.textContent = "Привязан к этому ПК";
     if (titleEl) titleEl.textContent = "Лицензия активна";
-    if (subEl) subEl.textContent = "Ключ подтверждён и защищён привязкой к HWID";
+    if (subEl) {
+      subEl.textContent = licenseExpiresAt
+        ? `Действует до ${new Date(licenseExpiresAt * 1000).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}`
+        : "Бессрочная лицензия · привязана к HWID";
+    }
     if (actBtn) actBtn.textContent = "Проверить";
   } else if (info.expired) {
     pill.className = "lic-status-pill bad";
@@ -1720,8 +1738,13 @@ window.addEventListener("pywebviewready", async () => {
   await pollUpdateState();
   startPolling();
   setInterval(pollUpdateState, 4000);
-  if (!themeCfg.onboarded && typeof openWizard === "function") {
-    setTimeout(() => openWizard(), 3600);
+  // Only show onboarding wizard after activation (never behind the lock screen!)
+  if (!themeCfg.onboarded && liveState && liveState.licensed && !licenseLocked && typeof openWizard === "function") {
+    setTimeout(() => {
+      if (!licenseLocked && !document.getElementById("licenseBackdrop")?.classList.contains("open")) {
+        openWizard();
+      }
+    }, 600);
   }
   // Signal cinematic splash loop that data is ready; it finishes smoothly to 100%
   splashBackendReady = true;
@@ -1730,6 +1753,8 @@ window.addEventListener("pywebviewready", async () => {
 // ── v6.1.0 Interactive Controllers ───────────────────────────────────────────
 window.__lastTrackerSnap = null;
 
+const _MODAL_IDS = ["doctorBackdrop", "backupsBackdrop", "wizardBackdrop", "licenseBackdrop"];
+
 function closeOverlay(id) {
   if (id === "licenseBackdrop" && licenseLocked) return;
   const el = document.getElementById(id);
@@ -1737,9 +1762,46 @@ function closeOverlay(id) {
 }
 
 function openOverlay(id) {
+  // Never stack multiple modals on top of each other (except blocking lock screen)
+  for (const other of _MODAL_IDS) {
+    if (other !== id && !(other === "licenseBackdrop" && licenseLocked)) {
+      const oel = document.getElementById(other);
+      if (oel && oel.classList.contains("open")) {
+        oel.classList.remove("open");
+        oel.setAttribute("aria-hidden", "true");
+      }
+    }
+  }
   const el = document.getElementById(id);
   if (el) { el.classList.add("open"); el.setAttribute("aria-hidden", "false"); }
 }
+
+// Close unlocked modals on Escape or outside backdrop click
+window.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  for (const id of _MODAL_IDS) {
+    const el = document.getElementById(id);
+    if (el && el.classList.contains("open")) {
+      if (id === "licenseBackdrop" && licenseLocked) return;
+      closeOverlay(id);
+      return;
+    }
+  }
+});
+document.addEventListener("click", (e) => {
+  const t = e.target;
+  if (!t || !t.id || !_MODAL_IDS.includes(t.id)) return;
+  if (t.id === "licenseBackdrop" && licenseLocked) return;
+  closeOverlay(t.id);
+});
+window.addEventListener("resize", () => {
+  const act = document.querySelector(".nav-item.active");
+  const ind = document.getElementById("navIndicator");
+  if (act && ind) {
+    ind.style.transform = `translateY(${act.offsetTop}px)`;
+    ind.style.height = `${act.offsetHeight}px`;
+  }
+});
 
 function switchSubTab(group, sub) {
   RpSelect.close();
@@ -2662,7 +2724,7 @@ function renderWizard() {
       </div>
       <div class="row-gap" style="margin-top:12px">
         <button class="btn btn-primary" onclick="finishWizard(); switchTab('custom');">Открыть кастомизацию</button>
-        <button class="btn" onclick="openDoctor()">Проверить «Доктором»</button>
+        <button class="btn" onclick="closeOverlay('wizardBackdrop'); openDoctor();">Проверить «Доктором»</button>
       </div>`;
   }
 }

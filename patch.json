@@ -1,12 +1,12 @@
 {
-  "version": "6.4.12",
+  "version": "6.4.13",
   "min_shell_version": "6.4.8",
-  "notes": "Премиальная орбитальная DVD-заставка REELPULSE (шлейф, взрыв в углу, часы, чистые обои)",
+  "notes": "Фикс багов модалок/тутора, компактная плашка ГОТОВ, живой таймер Осталось внутри окна ключа, Escape/клик вне окна",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "3bd465db5b3497eaf5ea6b6e8d5ac110c58a7f70a428686db30aa4fa1f36cf24",
-      "size": 111551,
+      "sha256": "88ec7f8470e6732756ccf185689008da6b0bc8480cf6a2ee349feae10104ab4f",
+      "size": 114057,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,7 +20,7 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "a6d5d71f0eb6eaa4fed27caa38642c8b0da55d7172e314440133b2142f75d17e",
+      "sha256": "8cbcb169f2b2febe32e3ce78e495243504ae1e15ff4fc71a0d65be7f23cf36ac",
       "size": 74228,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "a7a83451cf2682ed24c323a01f7efde7ecd207fd6ecc30428e778c89727b9c7f",
-      "size": 70627,
+      "sha256": "00bdd78c8e7d68715423022a4dc7c1543ff3564036181cbf81421c9b6bc67e71",
+      "size": 70788,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {
