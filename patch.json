@@ -1,7 +1,7 @@
 {
-  "version": "6.4.16",
+  "version": "6.4.17",
   "min_shell_version": "6.4.8",
-  "notes": "Отдельный раздел Beta (LAB): перенесены Умная пауза и OCR-счётчик чата с предупреждением",
+  "notes": "Живой человеческий текст в разделе Beta",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "f048b8bda92de67f3a3a9c2b09fc222744dd404ce3de5a4cc1ac833375037cab",
-      "size": 77160,
+      "sha256": "772893697e8859e71040adade5751b98aa8adb6805f467c34d8bf0f5c8f73fed",
+      "size": 76768,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {

@@ -71,7 +71,7 @@
           <span class="brand-mark" style="display:none" aria-hidden="true"></span>
           <span>REELPULSE</span>
         </button>
-        <span class="ver-tag" id="verTag">v6.4.16</span>
+        <span class="ver-tag" id="verTag">v6.4.17</span>
         <span class="status-pill" id="livePill">
           <span class="dot"></span>
           <span id="liveText">ЗАПУСК</span>
@@ -252,15 +252,15 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">Beta <span class="beta-chip beta-chip-lg">LAB</span></h1>
-              <p class="page-sub">Экспериментальные функции — могут работать нестабильно. Используйте на свой страх и риск.</p>
+              <p class="page-sub">Сырые фичи — могут тупить, юзайте на свой страх и риск.</p>
             </div>
           </div>
 
           <div class="beta-warning">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <div>
-              <b>Внимание: экспериментальный раздел</b>
-              <span>Функции ниже находятся в разработке и могут работать некорректно на отдельных ПК, разрешениях или версиях Roblox. Используйте на свой страх и риск — основной движок ловли от них не зависит.</span>
+              <b>Осторожно, бета</b>
+              <span>Тут то, что ещё допиливается. Может работать криво или не сработать вообще — основной макрос это не ломает.</span>
             </div>
           </div>
 
@@ -269,7 +269,7 @@
               <div class="row-between">
                 <span class="card-title" style="margin:0">Умная пауза <em class="beta-chip">BETA</em></span>
               </div>
-              <p class="page-sub" style="margin:0">Автоматически ставит макрос на паузу, если переключиться из Roblox, и возвращает обратно после простоя мыши/клавиатуры.</p>
+              <p class="page-sub" style="margin:0">Ставит на паузу, когда уходишь из Roblox, и продолжает, когда перестаёшь трогать мышку.</p>
               <div class="sp-row" style="margin-top:6px">
                 <label class="sp-toggle">
                   <input type="checkbox" class="hidden-check" id="spEnabled" onchange="saveSmartPause()" />
@@ -292,7 +292,7 @@
               <div class="row-between">
                 <span class="card-title" style="margin:0">OCR-счётчик чата <em class="beta-chip">BETA</em></span>
               </div>
-              <p class="page-sub" style="margin:0">Экспериментальное распознавание улова и редкостей из чата Roblox через Windows WinRT OCR. Может пропускать сообщения.</p>
+              <p class="page-sub" style="margin:0">Читает чат Roblox и считает пойманную рыбу с редкостью. Иногда пропускает строки.</p>
               <div class="row-gap" style="margin-top:6px">
                 <button class="btn btn-primary" onclick="switchTab('catches')">Открыть трекер улова</button>
               </div>
@@ -305,7 +305,7 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">Улов и аналитика <span class="beta-chip beta-chip-lg">BETA</span></h1>
-              <p class="page-sub">Экспериментальный WinRT OCR по чату Roblox — пока в бете и по умолчанию выключен</p>
+              <p class="page-sub">Читает чат Roblox через OCR. Пока в бете, по умолчанию выключено.</p>
             </div>
             <div class="head-actions">
               <button class="btn" onclick="switchTab('beta')">← В Beta</button>
