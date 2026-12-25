@@ -1,7 +1,7 @@
 {
-  "version": "6.4.17",
+  "version": "6.4.18",
   "min_shell_version": "6.4.8",
-  "notes": "Живой человеческий текст в разделе Beta",
+  "notes": "Убраны все личные упоминания из интерфейса, трея, вебхуков и заставки",
   "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "772893697e8859e71040adade5751b98aa8adb6805f467c34d8bf0f5c8f73fed",
-      "size": 76768,
+      "sha256": "54b645ce0f856f37d00737b05099516c1909785a29678f9757f452bd6dc132ed",
+      "size": 76765,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -75,8 +75,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/color_picker.pyc"
     },
     "hot/tray.pyc": {
-      "sha256": "265cf68ef9e815c6a21e0e1d46d7e1f79bbb749977fa1560b1e4a7f0cf66e191",
-      "size": 15704,
+      "sha256": "05ddc8aec05cecb4ea4694aff24c15f2b71fbd4a815fcb8ef48c131e0886609e",
+      "size": 15687,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/tray.pyc"
     },
     "hot/skin_packs.pyc": {
@@ -85,8 +85,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/skin_packs.pyc"
     },
     "hot/notifier.pyc": {
-      "sha256": "0523812ac37f0601da04df660751858d27a5e68fb2d4ef06519fa6e497842613",
-      "size": 9260,
+      "sha256": "4346561ea6009753407ff7fec45cc4c4112a3bbc278b9025359fc86d65c6062a",
+      "size": 9238,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/hot/notifier.pyc"
     },
     "ocr_worker.ps1": {
