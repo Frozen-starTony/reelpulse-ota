@@ -1,12 +1,12 @@
 {
-  "version": "6.4.7",
-  "min_shell_version": "6.4.7",
-  "notes": "Убран старый AHK popup активации, HWID считается мгновенно из MachineGuid, авто-окно ключа в Studio",
-  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.7/ReelPulse.exe",
+  "version": "6.4.8",
+  "min_shell_version": "6.4.8",
+  "notes": "Полноэкранный размытый экран активации с гитарой, живой цветной таймер лицензии, красивый мини-гайд",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "files": {
     "ui/app.js": {
-      "sha256": "454090696de7e06cd489c95c6465957bb48a76a907b440b75939bb92e72d1b68",
-      "size": 100249,
+      "sha256": "746a283c80b56c469e522aa9023415f45ddb3a9a57a4fe399f8b2bab7df6fbe8",
+      "size": 105677,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/app.js"
     },
     "ui/canvas.js": {
@@ -20,8 +20,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/guitar_bg.jpg"
     },
     "ui/index.html": {
-      "sha256": "2365e889ffd24c8213f696c183c065caf4d2f6904a8356141cf65dca04d41a3a",
-      "size": 71576,
+      "sha256": "d5f1661bef8b7ca6d15b1466e0665d73f78523fcd9ce07475b4043ff2fae924c",
+      "size": 72146,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/index.html"
     },
     "ui/logo.png": {
@@ -30,8 +30,8 @@
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/logo.png"
     },
     "ui/styles.css": {
-      "sha256": "7ef075794a2239c76ad8d38efe2bec2a26196f99c8c66aa4e7a2d30b9fe499f9",
-      "size": 59080,
+      "sha256": "1f94e4fad1871ea6834b479755d1f62947b55a808373d950a60eb39331931d5e",
+      "size": 63237,
       "url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/studio/ui/styles.css"
     },
     "hot/hud.pyc": {

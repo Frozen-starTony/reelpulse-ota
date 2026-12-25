@@ -68,13 +68,17 @@
           <span class="brand-mark" style="display:none" aria-hidden="true"></span>
           <span>REELPULSE</span>
         </button>
-        <span class="ver-tag" id="verTag">v6.4.7</span>
+        <span class="ver-tag" id="verTag">v6.4.8</span>
         <span class="status-pill" id="livePill">
           <span class="dot"></span>
           <span id="liveText">ЗАПУСК</span>
         </span>
       </div>
       <div class="win-btns">
+        <button class="lic-timer-pill" id="licTimerPill" title="Время до конца лицензии — нажми для управления ключом" onclick="openLicenseModal()" style="display:none">
+          <span class="lt-dot"></span>
+          <span id="licTimerTxt">—</span>
+        </button>
         <button class="win-btn win-pill-btn" id="doctorBtn" title="Диагностика в 1 клик" onclick="openDoctor()">
           <span class="doc-dot" id="doctorDot"></span>
           <span class="doc-lbl">Доктор</span>
@@ -983,20 +987,25 @@
     </div>
   </div>
 
-  <!-- License & HWID Activation Modal -->
-  <div class="modal-backdrop" id="licenseBackdrop" aria-hidden="true">
+  <!-- License & HWID Full-Screen Lock / Activation Modal -->
+  <div class="modal-backdrop lic-backdrop" id="licenseBackdrop" aria-hidden="true">
+    <div class="lic-lock-bg" aria-hidden="true"></div>
     <div class="modal lic-modal" role="dialog" aria-modal="true" aria-labelledby="licTitle">
+      <div class="lic-brand-bar">
+        <img class="lic-logo" src="logo.png" alt="" onerror="this.style.display='none'" />
+        <span class="lic-brand-name">REELPULSE</span>
+        <span class="lic-status-pill" id="licStatusPill">Проверка…</span>
+      </div>
+
       <div class="lic-hero">
         <div class="lic-icon" id="licIconBox" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
         </div>
         <div class="lic-hero-txt">
-          <h2 class="modal-title" id="licTitle" style="margin:0">Лицензия ReelPulse</h2>
-          <span class="lic-status-pill" id="licStatusPill">Проверка…</span>
+          <h2 class="modal-title" id="licTitle" style="margin:0">Активация лицензии</h2>
+          <span class="lic-hero-sub" id="licHeroSub">Вставь ключ — он привяжется к этому ПК</span>
         </div>
       </div>
-
-      <p class="modal-text" style="margin:10px 0 12px">Вставь свой лицензионный ключ — он автоматически привяжется к HWID этого ПК.</p>
 
       <div class="lic-input-wrap">
         <input
@@ -1027,10 +1036,10 @@
       </div>
 
       <div class="modal-actions lic-actions">
-        <button type="button" class="link-btn danger-link" id="licClearBtn" onclick="clearLicenseKey()" style="display:none">Сбросить ключ</button>
+        <button type="button" class="link-btn danger-link" id="licClearBtn" onclick="clearLicenseKey()" style="display:none">Выйти из ключа</button>
         <div class="row-gap">
-          <button type="button" class="btn" onclick="closeOverlay('licenseBackdrop')">Закрыть</button>
-          <button type="button" class="btn btn-primary" id="licActivateBtn" onclick="submitLicenseKey()">Активировать</button>
+          <button type="button" class="btn" id="licCloseBtn" onclick="closeOverlay('licenseBackdrop')">Закрыть</button>
+          <button type="button" class="btn btn-primary lic-submit-btn" id="licActivateBtn" onclick="submitLicenseKey()">Активировать</button>
         </div>
       </div>
     </div>

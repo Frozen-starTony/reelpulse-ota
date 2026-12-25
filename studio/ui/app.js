@@ -707,7 +707,64 @@ function handleStartStop() {
   }
 }
 
-// ── License Key & HWID Modal ─────────────────────────────────────────────────
+// ── License Key & HWID Lock Screen + Live Countdown Timer ──────────────────
+let licenseExpiresAt = null;
+let licenseLocked = false;
+let _licTimerInterval = null;
+
+function fmtRemaining(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const d = Math.floor(s / 86400);
+  const h = Math.floor((s % 86400) / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const r = s % 60;
+  const pad = (v) => String(v).padStart(2, "0");
+  if (d > 0) return `${d}д ${pad(h)}:${pad(m)}`;
+  return `${pad(h)}:${pad(m)}:${pad(r)}`;
+}
+
+function updateLicenseTimer() {
+  const pill = document.getElementById("licTimerPill");
+  const txt = document.getElementById("licTimerTxt");
+  if (!pill || !txt) return;
+  if (!liveState || !liveState.licensed) {
+    pill.style.display = "none";
+    return;
+  }
+  pill.style.display = "inline-flex";
+  if (!licenseExpiresAt) {
+    pill.className = "lic-timer-pill green";
+    txt.textContent = "∞";
+    pill.title = "Бессрочная лицензия";
+    return;
+  }
+  const left = licenseExpiresAt - Math.floor(Date.now() / 1000);
+  if (left <= 0) {
+    pill.style.display = "none";
+    if (!licenseLocked) {
+      openLicenseModal(true);
+      const msg = document.getElementById("licMsg");
+      if (msg) { msg.className = "lic-msg err"; msg.textContent = "Срок действия ключа истёк — введите новый ключ."; }
+    }
+    return;
+  }
+  txt.textContent = fmtRemaining(left);
+  // Color thresholds: > 30 min green, 15–30 min yellow, <= 15 min red pulsing
+  if (left > 1800) {
+    pill.className = "lic-timer-pill green";
+  } else if (left > 900) {
+    pill.className = "lic-timer-pill yellow";
+  } else {
+    pill.className = "lic-timer-pill red";
+  }
+  const dt = new Date(licenseExpiresAt * 1000);
+  pill.title = `Лицензия истекает: ${dt.toLocaleString("ru-RU")}`;
+}
+
+if (!_licTimerInterval) {
+  _licTimerInterval = setInterval(updateLicenseTimer, 1000);
+}
+
 function formatLicenseKeyInput(el) {
   if (!el) return;
   const raw = String(el.value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -723,22 +780,27 @@ function formatLicenseKeyInput(el) {
   if (el.value !== formatted) el.value = formatted;
 }
 
-async function openLicenseModal() {
+async function openLicenseModal(forceLock = false) {
   const bd = document.getElementById("licenseBackdrop");
   if (!bd) return;
   bd.classList.add("open");
   bd.setAttribute("aria-hidden", "false");
   const msg = document.getElementById("licMsg");
   if (msg) { msg.className = "lic-msg"; msg.textContent = ""; }
-  await renderLicenseModal();
+  const info = await renderLicenseModal();
+  const locked = Boolean(forceLock || (info && !info.licensed));
+  licenseLocked = locked;
+  bd.classList.toggle("locked", locked);
+  const closeBtn = document.getElementById("licCloseBtn");
+  if (closeBtn) closeBtn.style.display = locked ? "none" : "inline-flex";
   const inp = document.getElementById("licKeyInput");
   if (inp) setTimeout(() => inp.focus(), 60);
 }
 
 async function renderLicenseModal() {
-  if (!API || !API.get_license_info) return;
+  if (!API || !API.get_license_info) return null;
   const info = await API.get_license_info();
-  if (!info) return;
+  if (!info) return null;
   const inp = document.getElementById("licKeyInput");
   const pill = document.getElementById("licStatusPill");
   const icon = document.getElementById("licIconBox");
@@ -746,34 +808,54 @@ async function renderLicenseModal() {
   const hwidEl = document.getElementById("licHwidFull");
   const clrBtn = document.getElementById("licClearBtn");
   const actBtn = document.getElementById("licActivateBtn");
+  const titleEl = document.getElementById("licTitle");
+  const subEl = document.getElementById("licHeroSub");
 
+  licenseExpiresAt = info.expires_at ? Number(info.expires_at) : null;
   if (info.hwid) currentHwid = info.hwid;
-  if (hwidEl) hwidEl.textContent = info.hwid || "Получаем от движка…";
+  if (hwidEl) hwidEl.textContent = info.hwid || "Получаем…";
   if (inp && info.key && !inp.value) inp.value = info.key;
   if (clrBtn) clrBtn.style.display = (info.key || info.verified_key) ? "inline-flex" : "none";
 
   if (info.licensed) {
     pill.className = "lic-status-pill ok";
-    pill.textContent = "Активирован";
+    pill.textContent = licenseExpiresAt ? `До ${fmtRemaining(licenseExpiresAt - Date.now() / 1000)}` : "Навсегда";
     icon.className = "lic-icon ok";
     bind.className = "lic-bind-badge ok";
     bind.textContent = "Привязан к этому ПК";
+    if (titleEl) titleEl.textContent = "Лицензия активна";
+    if (subEl) subEl.textContent = "Ключ подтверждён и защищён привязкой к HWID";
     if (actBtn) actBtn.textContent = "Проверить";
+  } else if (info.expired) {
+    pill.className = "lic-status-pill bad";
+    pill.textContent = "Истёк";
+    icon.className = "lic-icon bad";
+    bind.className = "lic-bind-badge bad";
+    bind.textContent = "Продлите ключ";
+    if (titleEl) titleEl.textContent = "Срок ключа истёк";
+    if (subEl) subEl.textContent = "Вставь новый ключ для продолжения работы";
+    if (actBtn) actBtn.textContent = "Активировать";
   } else if (info.verified_key && info.verified_hwid && info.hwid && !info.hwid_match) {
     pill.className = "lic-status-pill bad";
     pill.textContent = "Чужой HWID";
     icon.className = "lic-icon bad";
     bind.className = "lic-bind-badge bad";
     bind.textContent = "Не совпадает";
+    if (titleEl) titleEl.textContent = "Активация лицензии";
+    if (subEl) subEl.textContent = "Ключ привязан к другому компьютеру";
     if (actBtn) actBtn.textContent = "Активировать";
   } else {
     pill.className = "lic-status-pill bad";
-    pill.textContent = "Не активирован";
+    pill.textContent = "Требуется ключ";
     icon.className = "lic-icon bad";
     bind.className = "lic-bind-badge";
-    bind.textContent = info.hwid ? "Готов к привязке" : "Ожидание движка";
+    bind.textContent = info.hwid ? "Готов к привязке" : "Ожидание";
+    if (titleEl) titleEl.textContent = "Активация лицензии";
+    if (subEl) subEl.textContent = "Вставь ключ — он привяжется к этому ПК";
     if (actBtn) actBtn.textContent = "Активировать";
   }
+  updateLicenseTimer();
+  return info;
 }
 
 async function pasteLicenseKey() {
@@ -807,10 +889,24 @@ async function submitLicenseKey() {
   try {
     const res = await API.activate_license(key);
     if (res && res.ok) {
+      licenseExpiresAt = res.expires_at ? Number(res.expires_at) : null;
+      liveState.licensed = true;
+      liveState.expires_at = licenseExpiresAt;
       if (msg) { msg.className = "lic-msg ok"; msg.textContent = res.message || "Ключ активирован и привязан к этому ПК"; }
       toast("Ключ активирован!");
+      const bd = document.getElementById("licenseBackdrop");
+      licenseLocked = false;
+      if (bd) bd.classList.remove("locked");
+      const closeBtn = document.getElementById("licCloseBtn");
+      if (closeBtn) closeBtn.style.display = "inline-flex";
       await renderLicenseModal();
-      setTimeout(() => pollLive(), 600);
+      updateLicenseTimer();
+      setTimeout(() => pollLive(), 500);
+      // Smoothly unlock & show skippable mini-guide on first activation
+      setTimeout(() => {
+        closeOverlay("licenseBackdrop");
+        if (!themeCfg.onboarded) openWizard();
+      }, 650);
     } else {
       if (msg) { msg.className = "lic-msg err"; msg.textContent = (res && res.message) || "Ошибка активации"; }
     }
@@ -824,19 +920,22 @@ async function submitLicenseKey() {
 async function clearLicenseKey() {
   if (!API || !API.clear_license) return;
   const ok = await openModal({
-    title: "Сбросить локальный ключ?",
+    title: "Выйти из ключа?",
     text: "Ключ будет удалён только с этого ПК. Привязка HWID на сервере сохраняется до сброса админом.",
-    okText: "Сбросить",
+    okText: "Выйти",
     danger: true,
   });
   if (!ok) return;
   await API.clear_license();
+  licenseExpiresAt = null;
+  liveState.licensed = false;
+  updateLicenseTimer();
   const inp = document.getElementById("licKeyInput");
   if (inp) inp.value = "";
   const msg = document.getElementById("licMsg");
-  if (msg) { msg.className = "lic-msg"; msg.textContent = "Локальный ключ очищен."; }
-  await renderLicenseModal();
-  setTimeout(() => pollLive(), 500);
+  if (msg) { msg.className = "lic-msg"; msg.textContent = "Ключ удалён с этого ПК."; }
+  await openLicenseModal(true);
+  setTimeout(() => pollLive(), 400);
 }
 
 function testCatchFX() {
@@ -1285,6 +1384,10 @@ async function pollLive() {
     lic.textContent = st.licensed ? "OK" : "Нет";
     lic.style.color = st.licensed ? "#f4f4f6" : "#f87171";
     licDot.className = "ns-dot " + (st.licensed ? "ok" : "bad");
+    if (st.expires_at !== undefined) {
+      licenseExpiresAt = st.expires_at ? Number(st.expires_at) : null;
+    }
+    updateLicenseTimer();
 
     if (st.hwid) {
       currentHwid = st.hwid;
@@ -1465,6 +1568,7 @@ window.addEventListener("pywebviewready", async () => {
 window.__lastTrackerSnap = null;
 
 function closeOverlay(id) {
+  if (id === "licenseBackdrop" && licenseLocked) return;
   const el = document.getElementById(id);
   if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
 }
@@ -2340,26 +2444,61 @@ function renderWizard() {
   if (wizStep === 0) {
     const rbxOk = liveState && liveState.roblox;
     body.innerHTML = `<h3>Добро пожаловать в ReelPulse</h3>
-      <p>Простая настройка за 20 секунд — даже если запускаешь макрос впервые.</p>
-      <div class="doc-item ${rbxOk ? "ok" : "warn"}">
-        <span class="di-dot"></span>
-        <div class="di-body"><div class="di-title">Roblox: ${rbxOk ? "Найден" : "Не запущен"}</div>
-        <div class="di-detail">${rbxOk ? "Отлично, можно идти дальше." : "Открой Roblox и зайди в Fisch, потом жми Дальше."}</div></div>
+      <p>Короткий гайд на 15 секунд — можно пропустить в любой момент.</p>
+      <div class="mg-grid">
+        <div class="mg-card">
+          <b>1. Выбери удочку</b>
+          <span>Открой «Главная» или «Профили» и выбери пресет под свою удочку.</span>
+        </div>
+        <div class="mg-card">
+          <b>2. Запусти в Roblox</b>
+          <span>Нажми <span class="mg-kbd">СТАРТ</span> или <span class="mg-kbd">F1</span> — макрос сам переключится в игру.</span>
+        </div>
+        <div class="mg-card">
+          <b>3. Хоткеи</b>
+          <span><span class="mg-kbd">F1</span> старт/пауза · <span class="mg-kbd">F3</span> релоад · <span class="mg-kbd">F12</span> выход.</span>
+        </div>
+        <div class="mg-card">
+          <b>Roblox: ${rbxOk ? "Найден" : "Не запущен"}</b>
+          <span>${rbxOk ? "Можно начинать прямо сейчас." : "Открой Roblox перед запуском ловли."}</span>
+        </div>
       </div>`;
   } else if (wizStep === 1) {
-    body.innerHTML = `<h3>Выбери стиль ловли</h3>
-      <p>Можешь поменять в любой момент в «Тюнинге» или «Профилях».</p>
-      <div class="wiz-choices">
-        <button class="wiz-choice" onclick="applyTunePreset('smooth'); toast('Выбран: Мягко')">Мягко и надёжно<small>Для обычных удочек и новичков</small></button>
-        <button class="wiz-choice" onclick="applyTunePreset('balanced'); toast('Выбран: Сбалансировано')">Сбалансировано<small>Универсальный стандарт</small></button>
-        <button class="wiz-choice" onclick="applyTunePreset('turbo'); toast('Выбран: Турбо')">Турбо фарм<small>Быстрый отклик</small></button>
-        <button class="wiz-choice" onclick="applyTunePreset('perfect'); toast('Выбран: Perfect Catch')">Perfect Catch<small>Для кальмара и дёрганой рыбы</small></button>
+    body.innerHTML = `<h3>Кастомизация под себя</h3>
+      <p>В разделе «Кастомизация» можно полностью переделать внешний вид ReelPulse.</p>
+      <div class="mg-grid">
+        <div class="mg-card">
+          <b>Обои и темы</b>
+          <span>Дефолтная гитара, 21 аниме-обоина или свой GIF / видео-вайб.</span>
+        </div>
+        <div class="mg-card">
+          <b>Своя полоса мини-игры</b>
+          <span>Ставь любое фото или GIF прямо на полосу ловли в Roblox (60 FPS).</span>
+        </div>
+        <div class="mg-card">
+          <b>Живой HUD</b>
+          <span>Dynamic Island поверх игры с уловом, скоростью и целью сессии.</span>
+        </div>
+        <div class="mg-card">
+          <b>Звуки и эффекты</b>
+          <span>Струны гитары, дождь, частицы и звуки на редкий улов.</span>
+        </div>
       </div>`;
   } else {
-    body.innerHTML = `<h3>Выдели чат (для редкостей)</h3>
-      <p>Открой чат в Roblox клавишей <code>/</code> и выбери область, чтобы ReelPulse считал пойманную рыбу и редкости.</p>
-      <div class="row-gap">
-        <button class="btn btn-primary" onclick="closeOverlay('wizardBackdrop'); switchTab('catches'); openChatZoneSelector();">Выбрать зону чата</button>
+    body.innerHTML = `<h3>Умные инструменты</h3>
+      <p>Всё готово к долгому фарму на любом ПК или ноуте.</p>
+      <div class="mg-grid">
+        <div class="mg-card">
+          <b>OCR-счётчик чата</b>
+          <span>Открой чат в Roblox (<span class="mg-kbd">/</span>) и выдели область — считает улов и редкости.</span>
+        </div>
+        <div class="mg-card">
+          <b>Доктор системы</b>
+          <span>Кнопка «Доктор» вверху справа проверит DPI, окно Roblox и профили.</span>
+        </div>
+      </div>
+      <div class="row-gap" style="margin-top:12px">
+        <button class="btn btn-primary" onclick="finishWizard(); switchTab('custom');">Открыть кастомизацию</button>
         <button class="btn" onclick="openDoctor()">Проверить «Доктором»</button>
       </div>`;
   }

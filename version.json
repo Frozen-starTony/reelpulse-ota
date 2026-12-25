@@ -1,9 +1,9 @@
 {
-  "version": "6.4.7",
-  "min_shell_version": "6.4.7",
-  "notes": "Убран старый AHK popup активации, HWID считается мгновенно из MachineGuid, авто-окно ключа в Studio",
+  "version": "6.4.8",
+  "min_shell_version": "6.4.8",
+  "notes": "Полноэкранный размытый экран активации с гитарой, живой цветной таймер лицензии, красивый мини-гайд",
   "exe_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/FischUltimate.exe",
   "patch_url": "https://raw.githubusercontent.com/Frozen-starTony/reelpulse-ota/main/patch.json",
-  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.7/ReelPulse.exe",
+  "studio_exe_url": "https://github.com/Frozen-starTony/reelpulse-ota/releases/download/v6.4.8/ReelPulse.exe",
   "engine_version": "6.0.0"
 }
